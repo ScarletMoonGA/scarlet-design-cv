@@ -1,16 +1,83 @@
-<section id="about" class="flex flex-col sm:flex-row items-center gap-8 sm:gap-12">
-  <div class="w-40 h-40 sm:w-48 sm:h-48 flex-shrink-0">
-    <img class="rounded-full w-full h-full object-cover border-4 border-teal-500 shadow-lg" src="https://picsum.photos/200/200" alt="Imagen Perfil"/>
-  </div>
-  <div class="text-center sm:text-left">
-    <h1 class="text-4xl sm:text-5xl font-bold text-white">Roberto Leonard Tobias (Scarlet Design)</h1>
-    <h2 class="text-2xl font-semibold text-teal-400 mt-3">Desarrollador Web / FullStack</h2>
-    <p class="mt-4 text-gray-400 leading-relaxed">
-      Desarrollador apasionado y orientado a resultados con 2 años de experiencia creando aplicaciones web atractivas, responsivas y centradas en el usuario. Amplia experiencia en Angular, TypeScript y principios modernos de UI/UX.
-    </p>
-    <div class="mt-6 flex justify-center sm:justify-start gap-4">
-      <a href="https://github.com/ScarletMoonGA?tab=repositories" target="_blank" class="text-gray-400 hover:text-teal-400 transition-all duration-300 text-2xl transform hover:scale-125"><i class="fab fa-github"></i></a>
-      <a href="https://www.linkedin.com/in/roberto-leonard-tobias/" target="_blank" class="text-gray-400 hover:text-teal-400 transition-all duration-300 text-2xl transform hover:scale-125"><i class="fab fa-linkedin"></i></a>
+<!--
+  RETRATO: sustituye el bloque mónograma por <img src="assets/retrato.jpg" ...>
+  cuando tengas tu foto real en src/assets/. El placeholder es intencional,
+  no una cara inventada.
+-->
+<section id="perfil" class="pt-14 sm:pt-20 pb-10 sm:pb-16 border-b-2 border-line">
+  <div class="grid lg:grid-cols-[minmax(0,26rem)_1fr] gap-12 items-start">
+
+    <!-- Ficha de retrato -->
+    <figure class="hidden lg:flex flex-col hero">
+      <div class="screen-frame p-3 float-bob">
+        <span class="absolute -top-px -left-px w-5 h-5 bg-scarlet"></span>
+        <div class="relative aspect-[4/5] bg-ink flex items-center justify-center overflow-hidden border-2 border-line">
+          <span class="font-display text-tar leading-none select-none text-6xl" aria-hidden="true">SL</span>
+        </div>
+        <figcaption class="mt-3 flex items-center justify-between font-mono text-base text-fawn">
+          <span>FICHA 01</span>
+          <span class="flex items-center gap-2 text-gold"><span class="led led-gold"></span>JUGADOR</span>
+        </figcaption>
+      </div>
+    </figure>
+
+    <!-- Masthead -->
+    <div class="hero">
+      <p class="font-mono text-lg text-fawn flex items-center gap-2.5 flex-wrap">
+        <span class="led"></span>
+        Desarrollador web · FullStack
+      </p>
+
+      <h1 class="mt-5 font-display leading-[0.98] tracking-tight text-[clamp(2.4rem,9vw,5.8rem)]">
+        <span class="block text-ink" style="text-shadow: 0.08em 0.08em 0 #0b0508">SCARLET</span>
+        <span class="block text-scarlet" style="text-shadow: 0.08em 0.08em 0 rgba(0,0,0,0.45)">DESIGN</span>
+      </h1>
+      <span class="pixel-rule"></span>
+
+      <p class="mt-6 font-mono text-xl text-ink">
+        Roberto Leonard Tobias
+      </p>
+
+      <p class="mt-4 max-w-xl text-xl text-fawn leading-relaxed">
+        Dos años construyendo aplicaciones web atractivas, responsivas y centradas en la persona. Amplia experiencia con Angular, TypeScript y principios modernos de UI/UX, con el mismo cuidado en cada etapa: del dato al detalle visual.
+      </p>
+
+      <!-- Ficha de datos rápidos -->
+      <dl class="mt-9 grid grid-cols-2 sm:grid-cols-3 gap-1.5 font-mono">
+        <div class="bg-ash border-2 border-line p-4 hover:bg-ash-2 transition-colors">
+          <dt class="text-base text-fawn">Ubicación</dt>
+          <dd class="mt-0.5 text-xl text-ink">Valencia, España</dd>
+        </div>
+        <div class="bg-ash border-2 border-line p-4 hover:bg-ash-2 transition-colors">
+          <dt class="text-base text-fawn">Disponibilidad</dt>
+          <dd class="mt-0.5 text-xl text-ink">Acepto proyectos</dd>
+        </div>
+        <div class="bg-ash border-2 border-line p-4 col-span-2 sm:col-span-1 hover:bg-ash-2 transition-colors">
+          <dt class="text-base text-fawn">Stack principal</dt>
+          <dd class="mt-0.5 text-xl text-ink">Angular</dd>
+          <dd class="text-xl text-ink">TypeScript</dd>
+        </div>
+      </dl>
+
+      <!-- Acciones -->
+      <ul class="mt-8 flex flex-wrap items-center gap-4 font-mono text-lg">
+        <li>
+          <a href="https://github.com/ScarletMoonGA?tab=repositories" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2.5 border-2 border-line bg-ash px-5 py-2 text-ink hover:border-scarlet hover:-translate-y-0.5 transition-all">
+            <i class="fab fa-github text-scarlet"></i> GitHub
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/roberto-leonard-tobias/" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2.5 border-2 border-line bg-ash px-5 py-2 text-ink hover:border-scarlet hover:-translate-y-0.5 transition-all">
+            <i class="fab fa-linkedin text-scarlet"></i> LinkedIn
+          </a>
+        </li>
+        <li>
+          <a href="#contacto" class="ghost-link">
+            Escríbeme directamente <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </li>
+      </ul>
     </div>
   </div>
 </section>

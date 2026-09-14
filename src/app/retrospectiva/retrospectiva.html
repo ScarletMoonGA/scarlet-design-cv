@@ -1,0 +1,70 @@
+<section id="retrospectiva" class="pt-16 sm:pt-24 pb-2 border-b-2 border-line">
+  <div class="flex items-center gap-4 flex-wrap">
+    <span class="level-chip">NIVEL 05</span>
+    <h2 class="type-title">Retrospectiva</h2>
+  </div>
+  <span class="pixel-rule"></span>
+  <p class="mt-5 max-w-xl text-xl text-fawn leading-relaxed">
+    El viaje en orden cronológico: proyectos cerrados que dibujaron el camino hasta aquí, de los primeros píxeles al último commit.
+  </p>
+
+  <div class="mt-4">
+    @for (p of projects(); track p.title) {
+      <article class="grid md:grid-cols-[10rem_1fr] gap-4 md:gap-10 py-8 border-b-2 border-line">
+        <!-- Fecha del proyecto -->
+        <div class="self-start">
+          <p class="period-label">{{ p.period }}</p>
+        </div>
+
+        <div class="grid lg:grid-cols-[1fr_14rem] gap-6 lg:gap-10 items-start">
+          <div>
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 class="font-mono text-2xl text-ink leading-tight">{{ p.title }}</h3>
+              <span class="flex items-center gap-2 font-mono text-base text-gold">
+                <span class="led led-gold"></span>{{ p.status }}
+              </span>
+            </div>
+
+            @if (p.client) {
+              <p class="mt-2 font-mono text-base text-scarlet">{{ p.relation ?? 'encargo' }} · {{ p.client }}</p>
+            }
+
+            <p class="mt-3 max-w-2xl text-xl text-fawn leading-relaxed">{{ p.description }}</p>
+
+            <ul class="mt-4 flex flex-wrap gap-3">
+              @for (t of p.tags; track t) {
+                <li><span class="tag-tile">{{ t }}</span></li>
+              }
+            </ul>
+
+            <div class="mt-5 flex flex-wrap gap-x-6 gap-y-3 font-mono text-lg">
+              @if (p.liveUrl) {
+                <a [href]="p.liveUrl" target="_blank" rel="noopener" class="ghost-link">
+                  Ver demo <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              }
+              @if (p.repoUrl) {
+                <a [href]="p.repoUrl" target="_blank" rel="noopener" class="ghost-link">
+                  Código en GitHub <i class="fab fa-github"></i>
+                </a>
+              }
+            </div>
+          </div>
+
+          <!-- Logotipo de la empresa (o ficha de archivo de reserva) -->
+          @if (p.imageUrl) {
+            <figure class="arch-sheet">
+              <img [src]="p.imageUrl" [alt]="p.title" class="absolute inset-0 w-full h-full object-contain p-3">
+              <figcaption class="arch-sheet-title">{{ p.period }}</figcaption>
+            </figure>
+          } @else {
+            <figure class="arch-sheet" aria-hidden="true">
+              <span class="relative font-mono font-bold text-fawn text-5xl">{{ p.period }}</span>
+              <span class="arch-sheet-title">archivo</span>
+            </figure>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>

@@ -36,7 +36,3 @@
 .animate-progress {
   animation: progress 4s linear forwards;
 }
-
-button:disabled {
-  cursor: not-allowed;
-}

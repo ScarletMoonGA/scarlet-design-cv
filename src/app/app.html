@@ -1,12 +1,30 @@
-<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-  <main class="flex flex-col gap-16 md:gap-24">
-    <profile></profile>
-    <skills></skills>
-    <projects></projects>
-    <experience></experience>
-    <contact></contact>
-  </main>
-</div>
-<footer class="text-center py-6 text-gray-500 text-sm">
-  <p>Hecho con Angular y Tailwind CSS. &copy; 2025</p>
+<header class="sticky top-0 z-40 border-b-2 border-line bg-tar/90 backdrop-blur-sm">
+  <nav class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4 font-mono text-lg">
+    <a href="#perfil" class="flex items-center gap-2.5 tracking-wide text-scarlet hover:text-ink transition-colors">
+      <span class="led"></span> Scarlet Design
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-fawn">
+      <a href="#habilidades" class="pixel-link"><span class="text-scarlet">02</span> Habilidades</a>
+      <a href="#trayectoria" class="pixel-link"><span class="text-scarlet">03</span> Trayectoria</a>
+      <a href="#proyectos" class="pixel-link"><span class="text-scarlet">04</span> Proyectos</a>
+      <a href="#retrospectiva" class="pixel-link"><span class="text-scarlet">05</span> Retrospectiva</a>
+    </div>
+    <a href="#contacto" class="pixel-btn pixel-btn-sm"><i class="fa-solid fa-gamepad"></i> Contacto</a>
+  </nav>
+</header>
+
+<main class="max-w-6xl mx-auto px-5 sm:px-8">
+  <profile></profile>
+  <skills></skills>
+  <experience></experience>
+  <projects></projects>
+  <retrospectiva></retrospectiva>
+  <contact></contact>
+</main>
+
+<footer class="border-t-2 border-line mt-24">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-lg text-fawn">
+    <p><span class="text-gold">PLAYER 1</span> · Scarlet Design © 2026</p>
+    <a href="#perfil" class="pixel-link text-ink hover:text-scarlet transition-colors">Volver al índice del viaje ↑</a>
+  </div>
 </footer>

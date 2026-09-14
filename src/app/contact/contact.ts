@@ -1,9 +1,7 @@
-import { Component, OnInit, NgZone, ChangeDetectorRef } from '@angular/core';
+import { Component, NgZone, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import emailjs, { EmailJSResponseStatus } from 'emailjs-com';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 
 @Component({
   selector: 'contact',
@@ -12,16 +10,12 @@ import 'aos/dist/aos.css';
   templateUrl: './contact.html',
   styleUrls: ['./contact.css']
 })
-export class ContactComponent implements OnInit {
+export class ContactComponent {
   formData = { name: '', email: '', message: '' };
   loading = false;
   toast: { type: 'success' | 'error'; message: string } | null = null;
 
   constructor(private ngZone: NgZone, private cdr: ChangeDetectorRef) {}
-
-  ngOnInit() {
-    AOS.init({ duration: 900, once: true });
-  }
 
   onSubmit(event: Event) {
     if(this.formData.name != '' && this.formData.email != '' && this.formData.message != ''){
@@ -29,10 +23,10 @@ export class ContactComponent implements OnInit {
       this.loading = true;
 
       emailjs.send(
-        'service_luihdhl',
-        'template_2jq5a4x',
+        'service_fx99cjv',
+        'template_n8zr2l6',
         this.formData,
-        'HLZDEj-IxuWr_QRh6'
+        'RLWd28j8SIKKTLD6-'
       ).then(
         (result: EmailJSResponseStatus) => {
           this.ngZone.run(() => {

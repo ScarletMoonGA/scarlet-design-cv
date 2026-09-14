@@ -1,26 +1,32 @@
-<section id="experience">
-  <h2 class="text-3xl font-bold text-center mb-12 text-white animate-on-load" style="animation-delay: 0.1s">
-    <span class="border-b-4 border-teal-500 pb-1">Experiencia Laboral</span>
-  </h2>
-  
-  <div class="relative border-l-2 border-gray-700">
-    @for (job of experiences(); track job.company; let i = $index) {
-      <div class="relative mb-10 pl-8 md:pl-10 animate-on-load">
-        <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-900 rounded-full -left-3 top-1 ring-8 ring-gray-900">
-          <i class="fas fa-briefcase text-teal-400 text-xs"></i>
-        </span>
-        <h3 class="flex flex-wrap items-baseline gap-x-2 mb-1 text-lg sm:text-xl font-semibold text-white">
-          <span>{{ job.role }}</span>
-          <span class="text-gray-500 text-sm font-normal">en</span> 
-          <span>{{ job.company }}</span>
+<section id="trayectoria" class="pt-16 sm:pt-24 pb-2 border-b-2 border-line">
+  <div class="flex items-center gap-4 flex-wrap">
+    <span class="level-chip">NIVEL 03</span>
+    <h2 class="type-title">Trayectoria</h2>
+  </div>
+  <span class="pixel-rule"></span>
+
+  <div class="relative mt-12">
+    <!-- Ruta pixelada -->
+    <span class="track-rail"></span>
+
+    @for (job of experiences(); track job.company) {
+      <article class="relative pl-10 sm:pl-14 pb-14 last:pb-0">
+        <span class="led absolute left-0 top-2.5 w-3 h-3 -translate-x-1/2"></span>
+
+        <div class="flex flex-wrap items-baseline gap-x-4 font-mono">
+          <time class="text-scarlet text-2xl">{{ job.period }}</time>
+        </div>
+
+        <h3 class="mt-3 text-3xl text-ink leading-tight">
+          {{ job.role }} <span class="text-fawn me-2">en</span> <span class="text-scarlet">{{ job.company }}</span>
         </h3>
-        <time class="block mb-2 text-sm font-normal leading-none text-gray-500">{{ job.period }}</time>
-        <ul class="list-disc list-inside mt-2 text-gray-400 space-y-1">
-          @for(point of job.description; track point) {
+
+        <ul class="tick-list mt-4 max-w-2xl text-xl text-fawn leading-relaxed">
+          @for (point of job.description; track point) {
             <li>{{ point }}</li>
           }
         </ul>
-      </div>
+      </article>
     }
   </div>
 </section>

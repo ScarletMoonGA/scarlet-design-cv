@@ -3,12 +3,13 @@ import { RouterOutlet } from '@angular/router';
 import { Profile } from "./profile/profile";
 import { SkillsComponent } from "./skills/skills";
 import { ProjectsComponent } from "./projects/projects";
+import { RetrospectivaComponent } from "./retrospectiva/retrospectiva";
 import { ExperienceComponent } from "./experience/experience";
 import { ContactComponent } from "./contact/contact";
 
 @Component({
   selector: 'app-root',
-  imports: [Profile, SkillsComponent, ProjectsComponent, ExperienceComponent, ContactComponent],
+  imports: [Profile, SkillsComponent, ProjectsComponent, RetrospectivaComponent, ExperienceComponent, ContactComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

@@ -1,0 +1,16 @@
+/* Luz de sala de recreativas tras el masthead — no es un wash de gradiente plano. */
+#perfil {
+  position: relative;
+}
+
+#perfil::before {
+  content: "";
+  position: absolute;
+  inset: -4rem -20vw auto -20vw;
+  height: 52rem;
+  background:
+    radial-gradient(58rem 34rem at 76% -8%, rgba(232, 74, 51, 0.09), transparent 64%),
+    radial-gradient(46rem 26rem at 8% 4%, rgba(85, 214, 194, 0.05), transparent 64%),
+    radial-gradient(64rem 46rem at 50% 42%, rgba(47, 21, 48, 0.55), transparent 72%);
+  pointer-events: none;
+}
