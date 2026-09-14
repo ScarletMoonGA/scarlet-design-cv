@@ -29,8 +29,24 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    /* Pantalla de encendido: se pinta en el primer frame, sin JS,
+       hasta que Angular monta la app y la sustituye. */
+    #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;background:#170a12;color:#f2e7d6;font-family:"VT323",ui-monospace,monospace}
+    #boot-box{width:64px;height:64px;display:grid;place-items:center;background:#f2e7d6;color:#170a12;font-family:"Press Start 2P",monospace;font-size:1.4rem;box-shadow:.4rem .4rem 0 #0b0508}
+    #boot-title{font-family:"Press Start 2P",monospace;font-size:.72rem;letter-spacing:.08em;color:#e84a33}
+    #boot-line{display:flex;align-items:center;gap:.5rem;color:#b49b8b;font-size:1.3rem}
+    #boot-led{width:.6rem;height:.6rem;background:#e9b949;animation:boot-blink 1s steps(2,end) infinite}
+    @keyframes boot-blink{0%{opacity:1}100%{opacity:.15}}
+  </style>
 </head>
 <body class="bg-tar text-ink font-body antialiased">
-  <app-root></app-root>
+  <app-root>
+    <div id="boot" aria-hidden="true">
+      <div id="boot-box">SL</div>
+      <p id="boot-title">SCARLET ARCADE</p>
+      <p id="boot-line"><span id="boot-led"></span>CARGANDO PARTIDA…</p>
+    </div>
+  </app-root>
 </body>
 </html>

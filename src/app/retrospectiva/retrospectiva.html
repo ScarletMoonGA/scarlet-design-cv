@@ -54,7 +54,8 @@
           <!-- Logotipo de la empresa (o ficha de archivo de reserva) -->
           @if (p.imageUrl) {
             <figure class="arch-sheet">
-              <img [src]="p.imageUrl" [alt]="p.title" class="absolute inset-0 w-full h-full object-contain p-3">
+              <img [src]="p.imageUrl" [alt]="p.title" loading="lazy" decoding="async"
+                   class="absolute inset-0 w-full h-full object-contain p-3">
               <figcaption class="arch-sheet-title">{{ p.period }}</figcaption>
             </figure>
           } @else {

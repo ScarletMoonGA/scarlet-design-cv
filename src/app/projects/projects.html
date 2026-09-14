@@ -14,7 +14,8 @@
         <!-- Pantalla de juego / portada -->
         <figure class="arch-sheet">
           @if (p.imageUrl) {
-            <img [src]="p.imageUrl" [alt]="p.title" class="absolute inset-0 w-full h-full object-cover">
+            <img [src]="p.imageUrl" [alt]="p.title" loading="lazy" decoding="async"
+                 class="absolute inset-0 w-full h-full object-cover">
           } @else {
             <span class="relative font-mono font-bold text-fawn text-5xl">{{ p.period }}</span>
             <span class="arch-sheet-title">{{ p.status }}</span>
