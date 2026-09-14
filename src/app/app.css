@@ -1,0 +1,35 @@
+/* Scrollspy — "estás aquí": la sección en pantalla queda marcada en el marco. */
+
+/* Enlace de índice activo: el subrayado se queda fijo y en ámbar, como un
+   marcador de nivel seleccionado en el menú de la máquina. */
+.pixel-link.nav-active {
+  color: var(--color-ink) !important;
+  cursor: default;
+}
+.pixel-link.nav-active .text-scarlet {
+  color: var(--color-gold) !important;
+}
+.pixel-link.nav-active::after {
+  transform: scaleX(1);
+  background: var(--color-gold);
+}
+
+/* Botón de contacto encendido cuando la sección está en pantalla. */
+.pixel-btn.nav-active {
+  background: var(--color-gold) !important;
+  animation: control-lit 1.4s steps(2, end) infinite;
+}
+@keyframes control-lit {
+  0% {
+    box-shadow: 0 5px 0 var(--color-tar), 0 0 0 rgba(233, 185, 73, 0);
+  }
+  100% {
+    box-shadow: 0 5px 0 var(--color-tar), 0 0 14px rgba(233, 185, 73, 0.8);
+  }
+}
+
+/* Marcador encendido mientras gira la ruleta de puntos. */
+.score-glow {
+  color: var(--color-gold);
+  text-shadow: 0 0 10px rgba(233, 185, 73, 0.65);
+}

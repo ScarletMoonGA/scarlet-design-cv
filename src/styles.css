@@ -472,17 +472,6 @@
     50% { transform: translateY(-6px); }
   }
 
-  /* Bloque cursor de la pantalla de título */
-  .cursor-blink {
-    display: inline-block;
-    width: 0.85ch;
-    height: 0.68em;
-    margin-left: 0.28em;
-    background: var(--color-gold);
-    animation: led-blink 1.2s steps(2, end) infinite;
-    vertical-align: baseline;
-  }
-
   /* Fresco de subida — única entrada orquestada */
   .hero > * {
     animation: rise 0.6s steps(5, end) both;

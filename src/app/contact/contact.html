@@ -15,7 +15,7 @@
 
   <div class="mt-10 grid lg:grid-cols-[1fr_minmax(0,19rem)] gap-6 items-start">
     <!-- Mesa de mensaje -->
-    <form class="sheet" (ngSubmit)="onSubmit($event)">
+    <form class="sheet" (ngSubmit)="onSubmit($event)" novalidate>
       <div class="flex items-start justify-between gap-4 mb-7">
         <p class="font-display text-[0.55rem] text-gold">Mensaje al estudio</p>
         <p class="stamp shrink-0">SCARLET / 2026</p>
@@ -57,7 +57,7 @@
 
       <div class="mt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
         <p class="font-mono text-lg text-fawn flex items-center gap-2">
-          <span class="led led-cyan"></span>Respuesta en menos de 48 h
+          <span class="led led-cyan"></span>Respuesta en menos de 24 h
         </p>
         <button type="submit" class="pixel-btn" [disabled]="loading">
           {{ loading ? 'Enviando...' : 'Enviar mensaje' }}

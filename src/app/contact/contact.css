@@ -20,19 +20,6 @@
   }
 }
 
-@keyframes progress {
-  0% {
-    width: 100%;
-  }
-  100% {
-    width: 0%;
-  }
-}
-
 .animate-toast-in {
   animation: toastIn 0.3s ease-out, toastOut 0.4s ease-in 3.6s forwards;
-}
-
-.animate-progress {
-  animation: progress 4s linear forwards;
 }

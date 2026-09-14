@@ -55,7 +55,7 @@ export class RetrospectivaComponent {
     {
       title: 'Desarrollador FullStack',
       period: '2023–2025',
-      relation: 'Contrato',
+      relation: 'Jornada Completa',
       client: 'I+D Solutions',
       imageUrl: 'assets/logo-imasd.png',
       description:

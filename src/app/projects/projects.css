@@ -1,0 +1,45 @@
+/* Sala de juegos — ficha completa de proyecto en forma de cabina. */
+
+/* Apertura de la marquesina: la ficha entra a pasos crudos. */
+.room-panel {
+  animation: room-in 0.28s steps(5, end) both;
+}
+@keyframes room-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.room-backdrop {
+  animation: room-fade 0.18s ease-out both;
+}
+@keyframes room-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Botón de entrada sobre la portada: el pulgarcito que da al JOYSTICK. */
+.room-btn {
+  transition:
+    transform 0.1s steps(2),
+    background 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.1s steps(2);
+}
+.room-btn:hover {
+  transform: translate(-1px, -1px) scale(1.05);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+}
+.room-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+}

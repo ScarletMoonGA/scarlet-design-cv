@@ -4,12 +4,30 @@
       <span class="led"></span> Scarlet Design
     </a>
     <div class="hidden md:flex items-center gap-7 text-fawn">
-      <a href="#habilidades" class="pixel-link"><span class="text-scarlet">02</span> Habilidades</a>
-      <a href="#trayectoria" class="pixel-link"><span class="text-scarlet">03</span> Trayectoria</a>
-      <a href="#proyectos" class="pixel-link"><span class="text-scarlet">04</span> Proyectos</a>
-      <a href="#retrospectiva" class="pixel-link"><span class="text-scarlet">05</span> Retrospectiva</a>
+      <a href="#habilidades" class="pixel-link" [class.nav-active]="currentSection() === 'habilidades'">
+        <span class="text-scarlet">02</span> Habilidades
+      </a>
+      <a href="#trayectoria" class="pixel-link" [class.nav-active]="currentSection() === 'trayectoria'">
+        <span class="text-scarlet">03</span> Trayectoria
+      </a>
+      <a href="#proyectos" class="pixel-link" [class.nav-active]="currentSection() === 'proyectos'">
+        <span class="text-scarlet">04</span> Proyectos
+      </a>
+      <a href="#retrospectiva" class="pixel-link" [class.nav-active]="currentSection() === 'retrospectiva'">
+        <span class="text-scarlet">05</span> Retrospectiva
+      </a>
     </div>
-    <a href="#contacto" class="pixel-btn pixel-btn-sm"><i class="fa-solid fa-gamepad"></i> Contacto</a>
+    <div class="flex items-center gap-5">
+      <span class="hidden sm:inline-flex items-baseline gap-2 font-display text-[0.5rem] text-gold uppercase"
+            title="Puntuación de tu recorrido por el CV">
+        Score
+        <span class="inline-block w-[6ch] text-[0.62rem] text-ink"
+              [class.score-glow]="scoreGlow()">{{ score() }}</span>
+      </span>
+      <a href="#contacto" class="pixel-btn pixel-btn-sm" [class.nav-active]="currentSection() === 'contacto'">
+        <i class="fa-solid fa-gamepad"></i> Contacto
+      </a>
+    </div>
   </nav>
 </header>
 

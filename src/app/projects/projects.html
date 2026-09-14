@@ -5,7 +5,7 @@
   </div>
   <span class="pixel-rule"></span>
   <p class="mt-5 max-w-xl text-xl text-fawn leading-relaxed">
-    Trabajo publicado y en producción. Cada ficha abre a la demo o al código.
+    Trabajo publicado y en producción. Pulsa ▶ en una ficha para entrar en la sala de juegos.
   </p>
 
   <div class="mt-10 grid lg:grid-cols-2 gap-6">
@@ -19,6 +19,11 @@
             <span class="relative font-mono font-bold text-fawn text-5xl">{{ p.period }}</span>
             <span class="arch-sheet-title">{{ p.status }}</span>
           }
+          <button type="button" (click)="open(p)"
+                  class="room-btn absolute bottom-3 right-3 z-[2] w-11 h-11 grid place-items-center bg-gold text-tar text-base shadow-[3px_3px_0_rgba(0,0,0,0.45)] hover:bg-scarlet hover:text-ink"
+                  [attr.aria-label]="'Abrir la ficha de ' + p.title">
+            <i class="fa-solid fa-play"></i>
+          </button>
         </figure>
 
         <div class="p-7 flex flex-col flex-grow">
@@ -38,7 +43,10 @@
             }
           </ul>
 
-          <div class="mt-auto pt-6 flex flex-wrap gap-x-6 gap-y-3 font-mono text-lg border-t-2 border-line">
+          <div class="mt-auto pt-6 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-lg border-t-2 border-line">
+            <button type="button" (click)="open(p)" class="pixel-btn pixel-btn-sm">
+              <i class="fa-solid fa-gamepad"></i> Entrar
+            </button>
             @if (p.liveUrl) {
               <a [href]="p.liveUrl" target="_blank" rel="noopener" class="ghost-link">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver web
@@ -55,3 +63,71 @@
     }
   </div>
 </section>
+
+@if (selected(); as p) {
+  <!-- Sala de juegos: la cabina abierta para esta partida. -->
+  <div class="room-backdrop fixed inset-0 z-50 p-4 sm:p-6 grid place-items-center bg-tar/90 backdrop-blur-sm"
+       (click)="close()">
+    <div role="dialog" aria-modal="true" [attr.aria-labelledby]="'room-title'"
+         class="room-panel screen-frame w-[min(94vw,46rem)] max-h-[85vh] overflow-y-auto"
+         (click)="$event.stopPropagation()">
+
+      <!-- Marquesina -->
+      <header class="flex items-center justify-between gap-4 border-b-2 border-line px-6 py-4 bg-ash">
+        <p class="font-display text-[0.55rem] text-gold uppercase flex items-center gap-3">
+          <span class="led led-gold"></span> Sala de juegos
+        </p>
+        <button #closeBtn type="button" (click)="close()" class="pixel-btn pixel-btn-sm"
+                aria-label="Cerrar la ficha">
+          <i class="fa-solid fa-times"></i> Salir
+        </button>
+      </header>
+
+      <!-- Portada a lo grande -->
+      @if (p.imageUrl) {
+        <div class="border-b-2 border-line">
+          <img [src]="p.imageUrl" [alt]="'Portada de ' + p.title"
+               class="w-full h-auto max-h-[46vh] object-cover block">
+        </div>
+      }
+
+      <!-- Ficha -->
+      <div class="p-6 sm:p-8 bg-tar">
+        <div class="flex flex-wrap items-center gap-3">
+          <h3 id="room-title" class="font-display text-base sm:text-xl text-ink uppercase leading-snug">
+            {{ p.title }}
+          </h3>
+          <span class="flex items-center gap-2 font-mono text-base text-scarlet"
+                [class.text-gold]="p.status === 'Completado'">
+            <span class="led" [class.led-gold]="p.status === 'Completado'"></span>{{ p.status }}
+          </span>
+        </div>
+
+        @if (p.period) {
+          <p class="mt-2 font-mono text-base text-fawn">Publicado en {{ p.period }}</p>
+        }
+
+        <p class="mt-4 text-xl text-fawn leading-relaxed">{{ p.description }}</p>
+
+        <ul class="mt-5 flex flex-wrap gap-3">
+          @for (t of p.tags; track t) {
+            <li><span class="tag-tile">{{ t }}</span></li>
+          }
+        </ul>
+
+        <div class="mt-7 pt-6 flex flex-wrap gap-x-7 gap-y-3 font-mono text-lg border-t-2 border-line">
+          @if (p.liveUrl) {
+            <a [href]="p.liveUrl" target="_blank" rel="noopener" class="ghost-link">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver web
+            </a>
+          }
+          @if (p.repoUrl) {
+            <a [href]="p.repoUrl" target="_blank" rel="noopener" class="ghost-link">
+              <i class="fab fa-github"></i> Código en GitHub
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}
