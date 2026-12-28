@@ -1,20 +1,20 @@
 <header class="sticky top-0 z-40 border-b-2 border-line bg-tar/90 backdrop-blur-sm">
-  <nav class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4 font-mono text-lg">
+  <nav class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 font-mono text-lg">
     <a href="#perfil" class="flex items-center gap-2.5 tracking-wide text-scarlet hover:text-ink transition-colors">
       <span class="led"></span> Scarlet Design
     </a>
-    <div class="hidden md:flex items-center gap-7 text-fawn">
+    <div class="order-last md:order-none w-full md:w-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 md:gap-7 text-base md:text-lg text-fawn">
       <a href="#habilidades" class="pixel-link" [class.nav-active]="currentSection() === 'habilidades'">
-        <span class="text-scarlet">02</span> Habilidades
+        <span class="hidden md:inline text-scarlet">02</span> Habilidades
       </a>
       <a href="#trayectoria" class="pixel-link" [class.nav-active]="currentSection() === 'trayectoria'">
-        <span class="text-scarlet">03</span> Trayectoria
+        <span class="hidden md:inline text-scarlet">03</span> Trayectoria
       </a>
       <a href="#proyectos" class="pixel-link" [class.nav-active]="currentSection() === 'proyectos'">
-        <span class="text-scarlet">04</span> Proyectos
+        <span class="hidden md:inline text-scarlet">04</span> Proyectos
       </a>
       <a href="#retrospectiva" class="pixel-link" [class.nav-active]="currentSection() === 'retrospectiva'">
-        <span class="text-scarlet">05</span> Retrospectiva
+        <span class="hidden md:inline text-scarlet">05</span> Retrospectiva
       </a>
     </div>
     <div class="flex items-center gap-5">

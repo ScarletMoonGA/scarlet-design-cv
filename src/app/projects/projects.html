@@ -30,7 +30,8 @@
         <div class="p-7 flex flex-col flex-grow">
           <div class="flex flex-wrap items-center gap-3">
             <h3 class="font-mono text-2xl text-ink leading-tight">{{ p.title }}</h3>
-            <span class="flex items-center gap-2 font-mono text-base text-scarlet"
+            <span class="flex items-center gap-2 font-mono text-base"
+                  [class.text-scarlet]="p.status !== 'Completado'"
                   [class.text-gold]="p.status === 'Completado'">
               <span class="led" [class.led-gold]="p.status === 'Completado'"></span>{{ p.status }}
             </span>
@@ -67,10 +68,9 @@
 
 @if (selected(); as p) {
   <!-- Sala de juegos: la cabina abierta para esta partida. -->
-  <div class="room-backdrop fixed inset-0 z-50 p-4 sm:p-6 grid place-items-center bg-tar/90 backdrop-blur-sm"
-       (click)="close()">
-    <div role="dialog" aria-modal="true" [attr.aria-labelledby]="'room-title'"
-         class="room-panel screen-frame w-[min(94vw,46rem)] max-h-[85vh] overflow-y-auto"
+  <dialog #room aria-labelledby="room-title" (close)="selected.set(null)" (click)="room.close()"
+          class="room-backdrop fixed inset-0 w-full h-full max-w-none max-h-none p-4 sm:p-6 grid place-items-center bg-tar/90 text-ink backdrop-blur-sm">
+    <div class="room-panel screen-frame w-[min(94vw,46rem)] max-h-[85vh] overflow-y-auto"
          (click)="$event.stopPropagation()">
 
       <!-- Marquesina -->
@@ -78,7 +78,7 @@
         <p class="font-display text-[0.55rem] text-gold uppercase flex items-center gap-3">
           <span class="led led-gold"></span> Sala de juegos
         </p>
-        <button #closeBtn type="button" (click)="close()" class="pixel-btn pixel-btn-sm"
+        <button type="button" (click)="room.close()" class="pixel-btn pixel-btn-sm"
                 aria-label="Cerrar la ficha">
           <i class="fa-solid fa-times"></i> Salir
         </button>
@@ -98,7 +98,8 @@
           <h3 id="room-title" class="font-display text-base sm:text-xl text-ink uppercase leading-snug">
             {{ p.title }}
           </h3>
-          <span class="flex items-center gap-2 font-mono text-base text-scarlet"
+          <span class="flex items-center gap-2 font-mono text-base"
+                  [class.text-scarlet]="p.status !== 'Completado'"
                 [class.text-gold]="p.status === 'Completado'">
             <span class="led" [class.led-gold]="p.status === 'Completado'"></span>{{ p.status }}
           </span>
@@ -130,5 +131,5 @@
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 }

@@ -43,7 +43,9 @@ export class App {
     });
 
     afterNextRender(() => {
-      const headerH = 56;
+      // Algo más que el scroll-margin-top de las secciones (4.75rem = 76px):
+      // si no, al saltar por el menú sigue contando la sección anterior.
+      const topOffset = 80;
 
       const visible = new Set<string>();
 
@@ -64,7 +66,7 @@ export class App {
             }
           }
         },
-        { rootMargin: `-${headerH + 8}px 0px -40% 0px`, threshold: 0 }
+        { rootMargin: `-${topOffset}px 0px -40% 0px`, threshold: 0 }
       );
 
       this.sections.forEach((id) => {

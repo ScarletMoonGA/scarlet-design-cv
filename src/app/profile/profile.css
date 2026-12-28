@@ -6,7 +6,8 @@
 #perfil::before {
   content: "";
   position: absolute;
-  inset: -4rem -20vw auto -20vw;
+  /* De borde a borde de la pantalla: más ancho ensancha la página en móvil. */
+  inset: -4rem calc(50% - 50vw) auto;
   height: 52rem;
   background:
     radial-gradient(58rem 34rem at 76% -8%, rgba(232, 74, 51, 0.09), transparent 64%),

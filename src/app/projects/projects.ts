@@ -5,7 +5,6 @@ import {
   viewChild,
   effect,
   ElementRef,
-  HostListener,
   OnDestroy,
 } from '@angular/core';
 
@@ -58,24 +57,14 @@ export class ProjectsComponent implements OnDestroy {
 
   /** Ficha elegida: la partida que se está jugando en la sala. */
   readonly selected = signal<Project | null>(null);
-  private readonly closeBtn = viewChild<ElementRef<HTMLButtonElement>>('closeBtn');
-
-  private lastFocus: HTMLElement | null = null;
+  private readonly room = viewChild<ElementRef<HTMLDialogElement>>('room');
 
   constructor() {
     effect(() => {
-      const p = this.selected();
-      const btn = this.closeBtn();
-      if (p) {
-        // Bloquear el fondo y llevar el foco a la ficha.
-        this.lastFocus = document.activeElement as HTMLElement;
-        btn?.nativeElement.focus();
-        document.body.style.overflow = 'hidden';
-      } else {
-        // Devolver el scroll y el foco a la carta que abrió la partida.
-        document.body.style.overflow = '';
-        this.lastFocus?.focus();
-      }
+      // showModal() da de serie el foco atrapado, Escape y la vuelta del foco al cerrar.
+      const room = this.room()?.nativeElement;
+      if (room && !room.open) room.showModal();
+      document.body.style.overflow = room ? 'hidden' : '';
     });
   }
 
@@ -85,14 +74,5 @@ export class ProjectsComponent implements OnDestroy {
 
   open(p: Project) {
     this.selected.set(p);
-  }
-
-  close() {
-    this.selected.set(null);
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape() {
-    this.selected.set(null);
   }
 }

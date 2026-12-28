@@ -1,7 +1,7 @@
 import { Component, NgZone, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import emailjs, { EmailJSResponseStatus } from 'emailjs-com';
+import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
 
 @Component({
   selector: 'contact',
@@ -14,6 +14,8 @@ export class ContactComponent {
   formData = { name: '', email: '', message: '' };
   loading = false;
   toast: { type: 'success' | 'error'; message: string } | null = null;
+
+  private toastTimer?: ReturnType<typeof setTimeout>;
 
   constructor(private ngZone: NgZone, private cdr: ChangeDetectorRef) {}
 
@@ -73,10 +75,14 @@ export class ContactComponent {
   }
 
   showToast(type: 'success' | 'error', message: string) {
+    clearTimeout(this.toastTimer);
+    // Quitar el aviso anterior reinicia la animación de salida.
+    this.toast = null;
+    this.cdr.detectChanges();
     this.toast = { type, message };
     this.cdr.detectChanges();
 
-    setTimeout(() => {
+    this.toastTimer = setTimeout(() => {
       this.ngZone.run(() => {
         this.toast = null;
         this.cdr.detectChanges();

@@ -1,3 +1,4 @@
+<div aria-live="polite">
 @if (toast) {
   <div class="fixed top-6 right-6 z-50 w-80 p-4 border-2 font-mono text-lg flex items-start justify-between gap-3 animate-toast-in"
     [ngClass]="toast.type === 'success' ? 'bg-scarlet text-tar' : 'bg-[#5a1410] text-ink'">
@@ -5,6 +6,7 @@
     <button (click)="toast = null" class="leading-none hover:opacity-70" aria-label="Cerrar notificación">✕</button>
   </div>
 }
+</div>
 
 <section id="contacto" class="pt-16 sm:pt-24 pb-4">
   <div class="flex items-center gap-4 flex-wrap">
