@@ -34,6 +34,16 @@ export class ProjectsComponent implements OnDestroy {
    */
   readonly projects = signal<Project[]>([
     {
+      title: 'Nipstamp',
+      period: '2026',
+      imageUrl: 'assets/nipstamp.webp',
+      description:
+        'Guía de lugares de Japón con pasaporte de sellos: descubre templos, castillos y cafeterías en el mapa, sella los que visites y crea tus itinerarios. Aplicación web en Angular con páginas prerenderizadas, mapas con Leaflet y datos en Supabase.',
+      tags: ['Angular', 'TypeScript', 'Supabase', 'Leaflet'],
+      liveUrl: 'https://nipstamp.com/',
+      status: 'Completado',
+    },
+    {
       title: 'Ludiverse',
       period: '2026',
       imageUrl: 'assets/ludiverse.png',
