@@ -44,6 +44,16 @@ export class ProjectsComponent implements OnDestroy {
       status: 'Completado',
     },
     {
+      title: 'Finance Hub',
+      period: '2026',
+      imageUrl: 'assets/finance-hub.png',
+      description:
+        'Aplicación de escritorio para Windows que creé para llevar mis propias finanzas: cuentas, gastos, presupuestos, ahorros e inversiones. Hecha con Angular y Electron, guarda los datos solo en el PC con SQLite y tiene más de 300 tests.',
+      tags: ['Angular', 'TypeScript', 'Electron', 'SQLite', 'Vitest'],
+      repoUrl: 'https://github.com/ScarletMoonGA/finance-hub',
+      status: 'En desarrollo',
+    },
+    {
       title: 'Ludiverse',
       period: '2026',
       imageUrl: 'assets/ludiverse.png',
