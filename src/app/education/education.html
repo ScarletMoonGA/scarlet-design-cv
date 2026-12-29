@@ -1,0 +1,30 @@
+<section id="formacion" class="band">
+  <div class="wrap columns">
+    <div>
+      <h2 class="title">Formación</h2>
+      <ol>
+        @for (s of studies; track s.year) {
+          <li>
+            <p class="year">{{ s.year }}</p>
+            <div>
+              <h3>{{ s.degree }}</h3>
+              <p class="quiet">{{ s.school }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+
+    <div>
+      <h2 class="title">Idiomas</h2>
+      <dl>
+        @for (l of languages; track l.name) {
+          <div>
+            <dt>{{ l.name }}</dt>
+            <dd class="quiet">{{ l.level }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </div>
+</section>

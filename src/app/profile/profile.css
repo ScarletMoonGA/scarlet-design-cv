@@ -1,17 +1,107 @@
-/* Luz de sala de recreativas tras el masthead — no es un wash de gradiente plano. */
-#perfil {
-  position: relative;
+.hero {
+  padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(4rem, 9vw, 7rem);
 }
 
-#perfil::before {
+/* El cuerpo del nombre sale del ancho disponible, para llenarlo justo con la
+   letra en su máxima anchura. */
+.stage {
+  container-type: inline-size;
+}
+.frame {
+  position: relative;
+  width: fit-content;
+  border: 1px solid var(--color-frame);
+}
+h1 {
+  padding: 0.06em 0.1em 0.1em;
+  font-size: calc(100cqi / 5.4);
+  font-weight: 800;
+  font-stretch: var(--stretch, 62%);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+h1 span {
+  display: block;
+}
+.size {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  padding: 0.1rem 0.5rem;
+  white-space: nowrap;
+  background: var(--color-frame);
+  color: var(--color-paper);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.hint {
+  margin-left: 0.75rem;
+  font-weight: 400;
+}
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -1.25rem;
+  width: 2.5rem;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.handle::before {
   content: "";
   position: absolute;
-  /* De borde a borde de la pantalla: más ancho ensancha la página en móvil. */
-  inset: -4rem calc(50% - 50vw) auto;
-  height: 52rem;
-  background:
-    radial-gradient(58rem 34rem at 76% -8%, rgba(232, 74, 51, 0.09), transparent 64%),
-    radial-gradient(46rem 26rem at 8% 4%, rgba(85, 214, 194, 0.05), transparent 64%),
-    radial-gradient(64rem 46rem at 50% 42%, rgba(47, 21, 48, 0.55), transparent 72%);
-  pointer-events: none;
+  inset: calc(50% - 1.25rem) calc(50% - 0.3rem);
+  background: var(--color-paper);
+  border: 2px solid var(--color-frame);
+  transition: background-color 0.15s;
+}
+.handle:hover::before,
+.handle:active::before,
+.handle:focus-visible::before {
+  background: var(--color-frame);
+}
+
+.intro {
+  display: grid;
+  gap: 2.5rem 4rem;
+  margin-top: 4.5rem;
+}
+.pitch {
+  max-width: 34rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  line-height: 1.45;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.facts {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.facts dt {
+  color: var(--color-slate);
+  font-size: 0.9375rem;
+}
+.facts dd {
+  display: flex;
+  gap: 1.25rem;
+  font-weight: 600;
+}
+
+@media (min-width: 48rem) {
+  h1 {
+    font-size: calc(100cqi / 9.25);
+  }
+  h1 span:not(:first-child) {
+    display: inline;
+  }
+  .intro {
+    grid-template-columns: 1fr 15rem;
+  }
 }

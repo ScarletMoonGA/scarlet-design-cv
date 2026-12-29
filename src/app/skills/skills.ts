@@ -2,57 +2,93 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 
 interface Skill {
   name: string;
-  icon: string;
-  /** Nivel de dominio 0–100, pintado como barra de puntos de HP. */
-  level: number;
-}
-
-interface SkillCategory {
-  name: string;
-  skills: Skill[];
+  /** Dónde la he usado y para qué. */
+  uses: { where: string; how: string }[];
 }
 
 @Component({
   selector: 'skills',
   templateUrl: './skills.html',
+  styleUrl: './skills.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkillsComponent {
-  readonly skillCategories = signal<SkillCategory[]>([
+  readonly skills: Skill[] = [
     {
-      name: 'Frontend',
-      skills: [
-        { name: 'Angular', icon: 'fab fa-angular', level: 90 },
-        { name: 'TypeScript', icon: 'fas fa-code', level: 90 },
-        { name: 'HTML5', icon: 'fab fa-html5', level: 95 },
-        { name: 'CSS3', icon: 'fab fa-css3-alt', level: 85 },
-        { name: 'Tailwind CSS', icon: 'fas fa-palette', level: 80 },
-        { name: 'JavaScript (ESNext)', icon: 'fab fa-js', level: 85 }
-      ]
+      name: 'Angular',
+      uses: [
+        { where: 'I+D Solutions', how: 'Aplicaciones de empresa durante dos años' },
+        { where: 'Nipstamp', how: 'Guía de Japón con páginas prerenderizadas' },
+        { where: 'Finance Hub', how: 'Pantallas de una aplicación de escritorio' },
+        { where: 'Ludiverse', how: 'Biblioteca de juegos de mesa' },
+        { where: 'Este portafolio', how: 'La página que estás viendo' },
+      ],
     },
     {
-      name: 'Backend',
-      skills: [
-        { name: 'Node.js', icon: 'fab fa-node-js', level: 80 },
-        { name: 'Firebase', icon: 'fas fa-database', level: 70 },
-        { name: 'MongoDB', icon: 'fas fa-database', level: 72 },
-        { name: 'REST APIs', icon: 'fas fa-network-wired', level: 85 }
-      ]
+      name: 'TypeScript',
+      uses: [
+        { where: 'Nipstamp', how: 'Toda la aplicación' },
+        { where: 'Finance Hub', how: 'Pantallas, base de datos y copias de seguridad' },
+        { where: 'Ludiverse', how: 'Toda la aplicación' },
+        { where: 'Este portafolio', how: 'Toda la página' },
+      ],
     },
     {
-      name: 'CMS',
-      skills: [
-        { name: 'Wordpress', icon: 'fab fa-wordpress', level: 90 },
-        { name: 'Shopify', icon: 'fab fa-shopify', level: 60 }
-      ]
+      name: 'Node.js',
+      uses: [{ where: 'I+D Solutions', how: 'APIs REST y módulos de backend' }],
     },
     {
-      name: 'Herramientas y DevOps',
-      skills: [
-        { name: 'IA', icon: 'fas fa-brain', level: 75 },
-        { name: 'SEO', icon: 'fa-solid fa-s', level: 85 },
-        { name: 'SEM', icon: 'fa-solid fa-s', level: 80 }
-      ]
-    }
-  ]);
+      name: 'APIs REST',
+      uses: [{ where: 'I+D Solutions', how: 'Diseño en Node.js y consumo desde Angular' }],
+    },
+    {
+      name: 'MySQL',
+      uses: [{ where: 'I+D Solutions', how: 'Base de datos de los módulos full stack' }],
+    },
+    {
+      name: 'Supabase',
+      uses: [
+        { where: 'Nipstamp', how: 'Datos de la aplicación' },
+        { where: 'Ludiverse', how: 'Datos de la aplicación' },
+      ],
+    },
+    {
+      name: 'SQLite',
+      uses: [{ where: 'Finance Hub', how: 'Datos guardados solo en el PC, con migraciones' }],
+    },
+    {
+      name: 'Electron',
+      uses: [{ where: 'Finance Hub', how: 'Aplicación de escritorio para Windows' }],
+    },
+    {
+      name: 'Ionic',
+      uses: [{ where: 'I+D Solutions', how: 'Nuevas funcionalidades en aplicaciones' }],
+    },
+    {
+      name: 'Tailwind CSS',
+      uses: [{ where: 'Este portafolio', how: 'Base de los estilos' }],
+    },
+    {
+      name: 'Tests con Vitest',
+      uses: [{ where: 'Finance Hub', how: 'Más de 300 tests' }],
+    },
+    {
+      name: 'WordPress',
+      uses: [{ where: 'I+D Solutions', how: 'Cuatro webs corporativas publicadas' }],
+    },
+    {
+      name: 'PrestaShop',
+      uses: [{ where: 'I+D Solutions', how: 'Desarrollo y administración de webs' }],
+    },
+    {
+      name: 'SEO y SEM',
+      uses: [{ where: 'I+D Solutions', how: 'Un 15 % más de posicionamiento orgánico' }],
+    },
+    {
+      name: 'C# y Unity',
+      uses: [{ where: 'LabLENI', how: 'Lógica, físicas y animaciones de un juego' }],
+    },
+  ];
+
+  readonly selected = signal(this.skills[0]);
 }

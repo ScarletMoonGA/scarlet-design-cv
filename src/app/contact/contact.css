@@ -1,25 +1,96 @@
-@keyframes toastIn {
-  0% {
-    opacity: 0;
-    transform: translateY(-10px) scale(0.98);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.contact {
+  background: var(--color-deep);
+  color: var(--color-white);
+}
+.columns {
+  display: grid;
+  gap: 3rem 5rem;
+}
+.invite {
+  max-width: 28rem;
+  margin-top: 1rem;
+  color: #c3cede;
+  font-size: 1.1875rem;
+}
+.profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.75rem;
+  font-weight: 600;
+}
+.profiles a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.profiles a:hover {
+  text-decoration-thickness: 3px;
 }
 
-@keyframes toastOut {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
+form {
+  display: grid;
+  gap: 1.25rem;
+}
+label {
+  font-weight: 600;
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid light-dark(transparent, var(--color-line));
+  border-radius: 0.375rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-weight: 400;
+}
+input::placeholder {
+  color: var(--color-slate);
+}
+textarea {
+  resize: vertical;
+}
+form .btn {
+  justify-self: start;
+}
+
+.toast {
+  position: fixed;
+  top: 5rem;
+  right: 1.25rem;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(22rem, 100vw - 2.5rem);
+  padding: 1rem 1.25rem;
+  border-radius: 0.375rem;
+  background: #146c43;
+  color: var(--color-white);
+  font-weight: 600;
+  animation: toast-in 0.3s ease-out, toast-out 0.4s ease-in 3.6s forwards;
+}
+.toast-error {
+  background: var(--color-brand-deep);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
   }
-  100% {
+}
+@keyframes toast-out {
+  to {
     opacity: 0;
     transform: translateY(-10px);
   }
 }
 
-.animate-toast-in {
-  animation: toastIn 0.3s ease-out, toastOut 0.4s ease-in 3.6s forwards;
+@media (min-width: 60rem) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
 }

@@ -1,0 +1,82 @@
+.jobs {
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-left: 1.75rem;
+}
+/* La línea se rellena según avanzas por la trayectoria. */
+.jobs::before,
+.jobs::after {
+  content: "";
+  position: absolute;
+  inset: 0.6rem auto 0 0;
+  width: 3px;
+  background: var(--color-line);
+}
+.jobs::after {
+  background: var(--color-scarlet);
+  transform-origin: top;
+  /* Sin @supports: dentro, Angular no enlaza el nombre de la animación. Donde
+     no haya animation-timeline, la línea sale ya rellena. */
+  animation: rail-advance linear both;
+  animation-timeline: view();
+  animation-range: cover 35% cover 75%;
+}
+@keyframes rail-advance {
+  from {
+    scale: 1 0;
+  }
+}
+
+.jobs > li {
+  display: grid;
+  gap: 0.25rem 3rem;
+}
+.jobs > li + li {
+  margin-top: 3.5rem;
+}
+.period {
+  color: var(--color-slate);
+}
+h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-stretch: 108%;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.company {
+  font-weight: 600;
+}
+.points {
+  max-width: 42rem;
+  margin-top: 0.75rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.points li {
+  margin-top: 0.4rem;
+}
+.points li::marker {
+  color: var(--color-scarlet);
+}
+.sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  max-width: 42rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .jobs > li {
+    grid-template-columns: 11rem 1fr;
+  }
+  .period {
+    padding-top: 0.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jobs::after {
+    display: none;
+  }
+}

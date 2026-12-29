@@ -1,52 +1,50 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 interface Job {
   role: string;
   company: string;
   period: string;
   description: string[];
+  /** Webs publicadas durante esa etapa. */
+  sites?: string[];
 }
 
 @Component({
   selector: 'experience',
   templateUrl: './experience.html',
+  styleUrl: './experience.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExperienceComponent {
-  readonly experiences = signal<Job[]>([
+  readonly experiences: Job[] = [
     {
-      role: 'Desarrollador FullStack',
-      company: 'I+D Solutions',
-      period: 'Septiembre 2023 - Octubre 2025',
+      role: 'Desarrollador full stack',
+      company: 'I+D Solutions, Valencia',
+      period: 'Septiembre 2023 a octubre 2025',
       description: [
-        'Colaboré en la implementación de nuevas funcionalidades en aplicaciones desarrolladas con Angular, Ionic y Syncfusion, contribuyendo a la mejora de la experiencia del usuario y el rendimiento del producto.',
-        'Implementé APIs RESTful en Node.js para dar soporte a las funcionalidades del frontend.',
-        'Desarrollé y administré páginas web en WordPress y PrestaShop, personalizando diseños y funcionalidades según las necesidades del negocio.',
-        'Implementé estrategias de SEO y SEM para optimizar el posicionamiento y rendimiento de páginas web.'
-      ]
+        'Reduje un 30 % el tiempo de carga de las aplicaciones web con optimizaciones en Angular y llamadas a APIs REST con lazy loading y caché.',
+        'Aumenté un 40 % la cobertura funcional del sistema con módulos full stack en Node.js y MySQL, siguiendo una arquitectura de microservicios.',
+        'Mejoré un 15 % el posicionamiento orgánico de páginas web con SEO técnico y SEM.',
+        'Colaboré en nuevas funcionalidades de aplicaciones hechas con Angular, Ionic y Syncfusion.',
+        'Desarrollé y administré webs en WordPress y PrestaShop, adaptando diseño y funciones a cada negocio.',
+      ],
+      sites: ['gquatre.com', 'asefilco.com', 'bidonesballester.eu', 'bricoquality.com'],
     },
     {
-      role: 'Practicas - Desarrollo de Videojuegos',
-      company: 'LabLENI',
-      period: 'Marzo 2020 - Junio 2020',
+      role: 'Prácticas de desarrollo de videojuegos',
+      company: 'LabLENI, Universidad Politécnica de Valencia',
+      period: 'Marzo a junio de 2020',
       description: [
-        'Programar la lógica del juego (Gameplay) en C#.',
-        'Control de personajes (movimiento, animaciones, físicas).',
-        'Gestión de escenas y niveles.',
-        'Implementación de guardado de datos.'
-      ]
+        'Programé en C# y Unity la lógica del juego: control de personajes, animaciones, físicas, gestión de escenas y guardado de datos.',
+      ],
     },
     {
-      role: 'Practicas - Técnico Informático',
+      role: 'Prácticas de técnico informático',
       company: 'Centro Sociosanitario Nuestra Señora del Carmen',
-      period: 'Marzo 2018 - Junio 2018',
+      period: 'Marzo a junio de 2018',
       description: [
-        'Atención y resolución de incidencias (Presencial).',
-        'Configuración de equipos para nuevos usuarios.',
-        'Diagnóstico y reparación de ordenadores e impresoras.',
-        'Instalación y configuración de sistemas operativos (Windows).',
-        'Cableado de red.'
-      ]
-    }
-  ]);
+        'Atendí incidencias presenciales, configuré equipos y sistemas Windows, reparé ordenadores e impresoras y tendí cableado de red.',
+      ],
+    },
+  ];
 }

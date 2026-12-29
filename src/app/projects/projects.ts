@@ -1,23 +1,14 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  signal,
-  viewChild,
-  effect,
-  ElementRef,
-  OnDestroy,
-} from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 
 interface Project {
   title: string;
   description: string;
-  /** Año de publicación: "2025", "2026". */
-  period?: string;
-  imageUrl?: string;
+  /** Año y, si sigue en marcha, su estado. */
+  period: string;
+  imageUrl: string;
   tags: string[];
   liveUrl?: string;
   repoUrl?: string;
-  status: 'Completado' | 'En desarrollo';
 }
 
 @Component({
@@ -26,13 +17,8 @@ interface Project {
   styleUrl: './projects.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ProjectsComponent implements OnDestroy {
-  /**
-   * PROYECTOS — trabajo publicado y en producción.
-   * Las imágenes son opcionales: si `imageUrl` está vacío se muestra
-   * una ficha de archivo con el año.
-   */
-  readonly projects = signal<Project[]>([
+export class ProjectsComponent {
+  readonly projects: Project[] = [
     {
       title: 'Nipstamp',
       period: '2026',
@@ -41,17 +27,15 @@ export class ProjectsComponent implements OnDestroy {
         'Guía de lugares de Japón con pasaporte de sellos: descubre templos, castillos y cafeterías en el mapa, sella los que visites y crea tus itinerarios. Aplicación web en Angular con páginas prerenderizadas, mapas con Leaflet y datos en Supabase.',
       tags: ['Angular', 'TypeScript', 'Supabase', 'Leaflet'],
       liveUrl: 'https://nipstamp.com/',
-      status: 'Completado',
     },
     {
       title: 'Finance Hub',
-      period: '2026',
+      period: '2026, en desarrollo',
       imageUrl: 'assets/finance-hub.png',
       description:
         'Aplicación de escritorio para Windows que creé para llevar mis propias finanzas: cuentas, gastos, presupuestos, ahorros e inversiones. Hecha con Angular y Electron, guarda los datos solo en el PC con SQLite y tiene más de 300 tests.',
       tags: ['Angular', 'TypeScript', 'Electron', 'SQLite', 'Vitest'],
       repoUrl: 'https://github.com/ScarletMoonGA/finance-hub',
-      status: 'En desarrollo',
     },
     {
       title: 'Ludiverse',
@@ -61,7 +45,6 @@ export class ProjectsComponent implements OnDestroy {
         'Biblioteca digital de juegos de mesa: busca títulos, añádelos a tu colección propia y mantén una lista de deseos. Aplicación web en Angular con los datos gestionados en Supabase.',
       tags: ['Angular', 'TypeScript', 'Supabase'],
       liveUrl: 'https://ludiverse.netlify.app/',
-      status: 'Completado',
     },
     {
       title: 'Este portafolio',
@@ -69,30 +52,39 @@ export class ProjectsComponent implements OnDestroy {
       imageUrl: 'assets/CV-Portfolio.png',
       description:
         'Carta de presentación interactiva en Angular, TypeScript y Tailwind. Diseñada para ser responsiva, accesible y con una identidad propia que no se parece a ninguna plantilla.',
-      tags: ['Angular', 'TypeScript', 'Tailwind CSS', 'Standalone'],
+      tags: ['Angular', 'TypeScript', 'Tailwind CSS'],
       repoUrl: 'https://github.com/ScarletMoonGA/scarlet-design-cv',
-      status: 'Completado',
     },
-  ]);
+  ];
 
-  /** Ficha elegida: la partida que se está jugando en la sala. */
+  /** Proyecto cuya captura está ampliada. */
   readonly selected = signal<Project | null>(null);
-  private readonly room = viewChild<ElementRef<HTMLDialogElement>>('room');
+  private readonly viewer = viewChild.required<ElementRef<HTMLDialogElement>>('viewer');
+  private readonly cdr = inject(ChangeDetectorRef);
+  private thumb: HTMLImageElement | null = null;
 
-  constructor() {
-    effect(() => {
-      // showModal() da de serie el foco atrapado, Escape y la vuelta del foco al cerrar.
-      const room = this.room()?.nativeElement;
-      if (room && !room.open) room.showModal();
-      document.body.style.overflow = room ? 'hidden' : '';
+  open(project: Project, thumb: HTMLImageElement) {
+    this.thumb = thumb;
+    thumb.style.viewTransitionName = 'shot';
+    this.morph(() => {
+      thumb.style.viewTransitionName = '';
+      this.selected.set(project);
+      this.cdr.detectChanges();
+      this.viewer().nativeElement.showModal();
     });
   }
 
-  ngOnDestroy() {
-    document.body.style.overflow = '';
+  close() {
+    this.morph(() => {
+      this.viewer().nativeElement.close();
+      if (this.thumb) this.thumb.style.viewTransitionName = 'shot';
+    })?.finished.finally(() => this.thumb?.style.removeProperty('view-transition-name'));
   }
 
-  open(p: Project) {
-    this.selected.set(p);
+  /** Aplica el cambio con una transición de vista, o directamente si el navegador no la tiene. */
+  private morph(update: () => void): ViewTransition | undefined {
+    if ('startViewTransition' in document) return document.startViewTransition(update);
+    update();
+    return undefined;
   }
 }

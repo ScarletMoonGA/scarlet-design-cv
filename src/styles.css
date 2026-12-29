@@ -1,539 +1,160 @@
 @import "tailwindcss";
 
-/* ==========================================================================
-   SCARLET ARCADE — design tokens
-   Estás dentro de la máquina: cabinet CRT en violeta profundo, hueso como
-   fósforo, escarlata (marca) + ámbar de XP + cian de interfaz.
-   Tipografía: Press Start 2P (display, la estrella) + VT323 (cuerpo y datos).
-   ========================================================================== */
+/* Cada color lleva su versión clara y oscura; color-scheme decide cuál se usa.
+   brand, deep y white no cambian: botones, banda de contacto y su texto. */
 @theme {
-  --color-tar: #170a12;
-  --color-ash: #230f1b;
-  --color-ash-2: #2f1530;
-  --color-ink: #f2e7d6;
-  --color-fawn: #b49b8b;
-  --color-line: #3a2030;
-  --color-scarlet: #e84a33;
-  --color-scarlet-deep: #a02018;
-  --color-gold: #e9b949;
-  --color-cyan: #55d6c2;
+  --color-paper: light-dark(#ffffff, #121b2b);
+  --color-mist: light-dark(#edf2f7, #1a2539);
+  --color-line: light-dark(#d3dde8, #35445f);
+  --color-ink: light-dark(#16233b, #edf2f7);
+  --color-slate: light-dark(#526079, #a9b6c9);
+  --color-scarlet: light-dark(#cf2a3d, #ff7d89);
+  --color-frame: light-dark(#2f6fed, #7aa5ff);
+  --color-deep: light-dark(#16233b, #0b121e);
+  --color-brand: #cf2a3d;
+  --color-brand-deep: #a81c2d;
 
-  --font-display: "Press Start 2P", "Courier New", monospace;
-  --font-body: "VT323", ui-monospace, "Courier New", monospace;
-  --font-mono: "VT323", ui-monospace, "Courier New", monospace;
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
-  :root {
+  html {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    scrollbar-gutter: stable;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
     color-scheme: dark;
   }
 
-  html {
-    scroll-behavior: smooth;
+  /* Fondo quieto mientras hay una captura ampliada. */
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {
-    background-color: var(--color-tar);
+    background: var(--color-paper);
     color: var(--color-ink);
-    font-family: var(--font-body);
-    font-size: 1.1875rem;   /* VT323 pide cuerpo grande */
-    line-height: 1.45;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    overflow-x: hidden;
-  }
-
-  /* Brillo de sala de recreativas, fijado sobre la escena */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 58;
-    pointer-events: none;
-    background:
-      radial-gradient(44rem 28rem at 80% -6%, rgba(232, 74, 51, 0.08), transparent 62%),
-      radial-gradient(36rem 22rem at 4% 108%, rgba(85, 214, 194, 0.05), transparent 62%);
-  }
-
-  /* Líneas de barrido del tubo CRT */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 59;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.16) 0 1px,
-      transparent 1px 4px
-    );
   }
 
   ::selection {
-    background: var(--color-scarlet);
-    color: var(--color-tar);
+    background: var(--color-brand);
+    color: var(--color-white);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cyan);
+    outline: 3px solid var(--color-frame);
     outline-offset: 3px;
   }
 
-  ::-webkit-scrollbar {
-    width: 12px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--color-tar);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-line);
-    border: 2px solid var(--color-tar);
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-scarlet-deep);
-  }
-
-  section[id] {
-    scroll-margin-top: 4.75rem;
+  button {
+    cursor: pointer;
   }
 }
 
 @layer components {
-  /* Lámpara de estado que parpadea — el pulso de la página */
-  .led {
-    display: inline-block;
-    width: 0.6rem;
-    height: 0.6rem;
-    background: var(--color-scarlet);
-    box-shadow: 0 0 8px rgba(232, 74, 51, 0.7);
-    animation: led-blink 1.4s steps(2, end) infinite;
-  }
-  .led-gold { background: var(--color-gold); box-shadow: 0 0 8px rgba(233, 185, 73, 0.7); }
-  .led-cyan { background: var(--color-cyan); box-shadow: 0 0 8px rgba(85, 214, 194, 0.7); }
-  @keyframes led-blink {
-    0% { opacity: 1; }
-    100% { opacity: 0.18; }
+  .wrap {
+    width: min(100% - 2.5rem, 70rem);
+    margin-inline: auto;
   }
 
-  /* Chip de nivel de sección — NIVEL 02 */
-  .level-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--font-display);
-    font-size: 0.55rem;
-    line-height: 1;
-    text-transform: uppercase;
-    background: var(--color-scarlet);
-    color: var(--color-tar);
-    padding: 0.62rem 0.68rem;
-    box-shadow: 0.3rem 0.3rem 0 #0b0508;
+  .band {
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+  }
+  .band-mist {
+    background: var(--color-mist);
   }
 
-  /* Título de sección — la display protagonista */
-  .type-title {
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    font-size: clamp(1rem, 2.6vw, 1.5rem);
-    line-height: 1.35;
-    color: var(--color-ink);
+  .title {
+    font-size: clamp(2rem, 4.6vw, 3.25rem);
+    font-weight: 750;
+    font-stretch: 112%;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .lede {
+    margin-top: 1rem;
+    max-width: 38rem;
+    color: var(--color-slate);
+    font-size: 1.1875rem;
   }
 
-  /* Regla pixelada bajo los títulos */
-  .pixel-rule {
-    display: block;
-    margin-top: 0.9rem;
-    height: 6px;
-    background: repeating-linear-gradient(
-      90deg,
-      var(--color-scarlet) 0 14px,
-      transparent 14px 18px,
-      var(--color-scarlet) 18px 26px,
-      transparent 26px 34px
-    );
-  }
-
-  /* Riel de la ruta (línea de tiempo) */
-  .track-rail {
-    position: absolute;
-    left: 6px;
-    top: 8px;
-    bottom: 8px;
-    width: 2px;
-    background-image: repeating-linear-gradient(
-      180deg,
-      var(--color-line) 0 10px,
-      transparent 10px 16px
-    );
-  }
-
-  /* Pantalla CRT — bisel doble + sombra dura */
-  .screen-frame {
-    position: relative;
-    border: 2px solid var(--color-ash-2);
-    background: var(--color-ash);
-    box-shadow:
-      inset 0 0 0 3px var(--color-tar),
-      inset 0 0 0 4px var(--color-line),
-      0.4rem 0.4rem 0 rgba(0, 0, 0, 0.55);
-  }
-
-  /* Botón de arcade — pulso táctil */
-  .pixel-btn {
+  .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    font-family: var(--font-display);
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    background: var(--color-scarlet);
-    color: var(--color-tar);
-    border: 2px solid var(--color-line);
-    box-shadow: 0 5px 0 var(--color-tar);
-    padding: 0.95rem 1.4rem;
-    transition:
-      transform 0.1s steps(2),
-      box-shadow 0.1s steps(2),
-      background 0.15s ease,
-      color 0.15s ease;
+    min-height: 3rem;
+    padding: 0.6rem 1.4rem;
+    border: 2px solid var(--color-brand);
+    border-radius: 0.375rem;
+    background: var(--color-brand);
+    color: var(--color-white);
+    font-weight: 650;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
   }
-  .pixel-btn:hover:not(:disabled) {
-    background: var(--color-gold);
-    color: var(--color-tar);
-    transform: translateY(-2px);
-    box-shadow: 0 7px 0 var(--color-tar);
+  .btn:hover:not(:disabled) {
+    background: var(--color-brand-deep);
+    border-color: var(--color-brand-deep);
   }
-  .pixel-btn:active:not(:disabled) {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--color-tar);
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
   }
-  .pixel-btn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
-  .pixel-btn-sm {
-    padding: 0.6rem 1rem;
-    font-size: 0.55rem;
-  }
-
-  /* Enlace con subrayado pixelado que se desliza */
-  .pixel-link {
-    position: relative;
-    color: var(--color-fawn);
-    transition: color 0.15s ease;
-  }
-  .pixel-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -3px;
-    height: 2px;
-    background: var(--color-scarlet);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.18s steps(3, end);
-  }
-  .pixel-link:hover {
+  .btn-quiet {
+    background: transparent;
+    border-color: var(--color-ink);
     color: var(--color-ink);
   }
-  .pixel-link:hover::after {
-    transform: scaleX(1);
+  .btn-quiet:hover:not(:disabled) {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
   }
 
-  /* Enlace fantasma — cian, para demos y redes */
-  .ghost-link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    color: var(--color-cyan);
-    transition: color 0.15s ease;
-  }
-  .ghost-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -3px;
-    height: 2px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.18s steps(3, end);
-  }
-  .ghost-link:hover {
-    color: var(--color-ink);
-  }
-  .ghost-link:hover::after {
-    transform: scaleX(1);
-  }
-
-  /* Ficha de talento (etiqueta) — borde grueso y sombra dura */
-  .tag-tile {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-body);
-    font-size: 1.05rem;
-    line-height: 1;
-    color: var(--color-ink);
-    border: 2px solid var(--color-line);
-    padding: 0.45rem 0.8rem;
-    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
-    transition:
-      transform 0.1s steps(2),
-      box-shadow 0.1s steps(2),
-      border-color 0.15s ease,
-      background 0.15s ease;
-  }
-  .tag-tile i {
+  .link {
     color: var(--color-scarlet);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-thickness 0.15s;
   }
-  .tag-tile:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
-    border-color: var(--color-scarlet);
-    color: var(--color-ink);
-  }
-
-  /* Gran año de archivo en la retrospectiva */
-  .period-label {
-    font-family: var(--font-body);
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1;
-    color: var(--color-scarlet);
-    letter-spacing: 0.02em;
-  }
-
-  /* Pantalla de imagen / proyecto */
-  .arch-sheet {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    background: var(--color-ash);
-    border: 2px solid var(--color-ash-2);
-    box-shadow:
-      inset 0 0 0 3px var(--color-tar),
-      inset 0 0 0 4px var(--color-line);
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-  }
-  .arch-sheet::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-top: 1rem solid var(--color-scarlet);
-    border-right: 1rem solid transparent;
-    z-index: 1;
-  }
-  .arch-sheet-title {
-    position: absolute;
-    bottom: 0.5rem;
-    right: 0.75rem;
-    font-family: var(--font-body);
-    font-size: 1rem;
-    color: var(--color-gold);
-    z-index: 1;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  /* Crédito / sello */
-  .stamp {
-    border: 2px dashed var(--color-scarlet-deep);
-    color: var(--color-scarlet);
-    font-family: var(--font-display);
-    font-size: 0.5rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 0.4rem 0.55rem;
-    transform: rotate(-2deg);
-    transform-origin: top right;
-  }
-
-  /* Panel de mesa de mensaje (contacto) */
-  .sheet {
-    background: var(--color-ash);
-    color: var(--color-ink);
-    border: 2px solid var(--color-ash-2);
-    box-shadow:
-      inset 0 0 0 3px var(--color-tar),
-      inset 0 0 0 4px var(--color-line),
-      0.4rem 0.4rem 0 rgba(0, 0, 0, 0.55);
-    padding: 1.75rem;
-  }
-  .field-label {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 0.55rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--color-gold);
-    margin-bottom: 0.6rem;
-  }
-  .field-input {
-    width: 100%;
-    background: var(--color-tar);
-    border: 2px solid var(--color-line);
-    padding: 0.75rem 0.9rem;
-    color: var(--color-ink);
-    font-family: var(--font-body);
-    font-size: 1.2rem;
-    line-height: 1.2;
-    transition: border-color 0.15s ease, background 0.15s ease;
-  }
-  .field-input::placeholder {
-    color: rgba(180, 155, 139, 0.55);
-  }
-  .field-input:focus {
-    outline: none;
-    border-color: var(--color-scarlet);
-    background: var(--color-ash-2);
-  }
-
-  /* Panel de estadísticas (habilidades) */
-  .stat-tab {
-    font-family: var(--font-display);
-    font-size: 0.52rem;
-    text-transform: uppercase;
-    color: var(--color-gold);
-    letter-spacing: 0.03em;
-  }
-  .stat-row {
-    display: grid;
-    grid-template-columns: 1.3rem minmax(0, 9rem) 1fr 3.4rem;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.55rem 0;
-  }
-  .stat-icon {
-    width: 1.1rem;
-    text-align: center;
-    color: var(--color-scarlet);
-    font-size: 1rem;
-    transition: color 0.15s ease;
-  }
-  .stat-name {
-    font-family: var(--font-body);
-    font-size: 1.15rem;
-    line-height: 1.1;
-    color: var(--color-ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition: color 0.15s ease;
-  }
-  .stat-val {
-    font-family: var(--font-body);
-    font-size: 1.1rem;
-    line-height: 1;
-    text-align: right;
-    color: var(--color-fawn);
-    transition: color 0.15s ease;
-  }
-  .seg-track {
-    display: block;
-    height: 0.8rem;
-    background: var(--color-ash-2);
-    border: 2px solid var(--color-line);
-    padding: 1px;
-  }
-  .seg-fill {
-    display: block;
-    height: 100%;
-    width: 0;
-    background-image: repeating-linear-gradient(
-      90deg,
-      var(--color-scarlet) 0 12px,
-      rgba(0, 0, 0, 0.35) 12px 14px
-    );
-    transition: background-image 0.2s ease;
-  }
-  .stat-row:hover .seg-fill {
-    background-image: repeating-linear-gradient(
-      90deg,
-      var(--color-gold) 0 12px,
-      rgba(0, 0, 0, 0.35) 12px 14px
-    );
-  }
-  .stat-row:hover .stat-name { color: var(--color-scarlet); }
-  .stat-row:hover .stat-val { color: var(--color-gold); }
-  .stat-row:hover .stat-icon { color: var(--color-gold); }
-
-  /* Marco de retrato que respira */
-  .float-bob {
-    animation: floaty 6s ease-in-out infinite;
-  }
-  @keyframes floaty {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-
-  /* Fresco de subida — única entrada orquestada, rápida (la máquina
-     debe mostrar la partida en menos de un segundo). */
-  .hero > * {
-    animation: rise 0.42s steps(4, end) both;
-  }
-  .hero > *:nth-child(1) { animation-delay: 0s; }
-  .hero > *:nth-child(2) { animation-delay: 0.04s; }
-  .hero > *:nth-child(3) { animation-delay: 0.08s; }
-  .hero > *:nth-child(4) { animation-delay: 0.12s; }
-  .hero > *:nth-child(5) { animation-delay: 0.16s; }
-  .hero > *:nth-child(6) { animation-delay: 0.2s; }
-  .hero > *:nth-child(7) { animation-delay: 0.24s; }
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: none; }
+  .link:hover {
+    text-decoration-thickness: 3px;
   }
 }
 
-@layer utilities {
-  /* Viñeta de marcador escarlata para listas */
-  .tick-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .tick-list li {
-    position: relative;
-    padding-left: 1.4rem;
-    margin-top: 0.5rem;
-  }
-  .tick-list li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.62em;
-    width: 0.55em;
-    height: 0.55em;
-    background: var(--color-scarlet);
-    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
-  }
+/* La captura viaja desde su sitio hasta el visor, y vuelve. */
+::view-transition-group(shot) {
+  animation-duration: 0.38s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
 }
 
-@media (max-width: 640px) {
-  .stat-row {
-    grid-template-columns: 1.1rem minmax(0, 6.5rem) 1fr 2.9rem;
-    gap: 0.5rem;
-  }
-  .stat-name {
-    white-space: normal;
-  }
-}
-
-/* Respetar la preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   *,
   *::before,
-  *::after {
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

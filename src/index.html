@@ -2,50 +2,37 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Scarlet Design · CV — Roberto Leonard Tobias</title>
+  <title>Roberto Leonard Tobias, desarrollador full stack en Valencia</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CV y portafolio de Roberto Leonard Tobias (Scarlet Design): desarrollador web fullstack en Valencia, especializado en Angular y TypeScript.">
+  <meta name="description" content="CV y proyectos de Roberto Leonard Tobias (Scarlet Design), desarrollador full stack en Valencia especializado en Angular, TypeScript y Node.js.">
+  <link rel="canonical" href="https://scarlet-design.es/">
   <!-- Tarjeta de presentación al compartir el enlace (dominio real). -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Scarlet Design">
-  <meta property="og:title" content="Scarlet Design · CV — Roberto Leonard Tobias">
-  <meta property="og:description" content="CV y portafolio de Roberto Leonard Tobias (Scarlet Design): desarrollador web fullstack en Valencia, especializado en Angular y TypeScript.">
+  <meta property="og:title" content="Roberto Leonard Tobias, desarrollador full stack">
+  <meta property="og:description" content="CV y proyectos de Roberto Leonard Tobias, desarrollador full stack en Valencia especializado en Angular, TypeScript y Node.js.">
   <meta property="og:url" content="https://scarlet-design.es/">
   <meta property="og:image" content="https://scarlet-design.es/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Scarlet Design · CV — Roberto Leonard Tobias">
-  <meta name="twitter:description" content="CV y portafolio de Roberto Leonard Tobias (Scarlet Design): desarrollador web fullstack en Valencia.">
-  <meta name="twitter:image" content="https://scarlet-design.es/assets/og-card.png">
-  <meta name="theme-color" content="#170a12">
+  <script>
+    // Antes de pintar, para que no se vea un destello del otro modo.
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <!-- Iconos: pixel-art de la marca -->
+  <!-- Archivo con eje de anchura (wdth): lo usa el nombre redimensionable. -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-  <style>
-    /* Pantalla de encendido: se pinta en el primer frame, sin JS,
-       hasta que Angular monta la app y la sustituye. */
-    #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;background:#170a12;color:#f2e7d6;font-family:"VT323",ui-monospace,monospace}
-    #boot-box{width:64px;height:64px;display:grid;place-items:center;background:#f2e7d6;color:#170a12;font-family:"Press Start 2P",monospace;font-size:1.4rem;box-shadow:.4rem .4rem 0 #0b0508}
-    #boot-title{font-family:"Press Start 2P",monospace;font-size:.72rem;letter-spacing:.08em;color:#e84a33}
-    #boot-line{display:flex;align-items:center;gap:.5rem;color:#b49b8b;font-size:1.3rem}
-    #boot-led{width:.6rem;height:.6rem;background:#e9b949;animation:boot-blink 1s steps(2,end) infinite}
-    @keyframes boot-blink{0%{opacity:1}100%{opacity:.15}}
-  </style>
 </head>
-<body class="bg-tar text-ink font-body antialiased">
-  <app-root>
-    <div id="boot" aria-hidden="true">
-      <div id="boot-box">SL</div>
-      <p id="boot-title">SCARLET ARCADE</p>
-      <p id="boot-line"><span id="boot-led"></span>CARGANDO PARTIDA…</p>
-    </div>
-  </app-root>
+<body>
+  <app-root></app-root>
 </body>
 </html>

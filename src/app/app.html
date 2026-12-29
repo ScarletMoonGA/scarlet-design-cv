@@ -1,48 +1,44 @@
-<header class="sticky top-0 z-40 border-b-2 border-line bg-tar/90 backdrop-blur-sm">
-  <nav class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 font-mono text-lg">
-    <a href="#perfil" class="flex items-center gap-2.5 tracking-wide text-scarlet hover:text-ink transition-colors">
-      <span class="led"></span> Scarlet Design
+<header class="site-header">
+  <nav class="wrap bar" aria-label="Principal">
+    <a href="#inicio" class="brand">
+      <img src="assets/favicon.svg" alt="" width="28" height="28"> <span>Scarlet Design</span>
     </a>
-    <div class="order-last md:order-none w-full md:w-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 md:gap-7 text-base md:text-lg text-fawn">
-      <a href="#habilidades" class="pixel-link" [class.nav-active]="currentSection() === 'habilidades'">
-        <span class="hidden md:inline text-scarlet">02</span> Habilidades
-      </a>
-      <a href="#trayectoria" class="pixel-link" [class.nav-active]="currentSection() === 'trayectoria'">
-        <span class="hidden md:inline text-scarlet">03</span> Trayectoria
-      </a>
-      <a href="#proyectos" class="pixel-link" [class.nav-active]="currentSection() === 'proyectos'">
-        <span class="hidden md:inline text-scarlet">04</span> Proyectos
-      </a>
-      <a href="#retrospectiva" class="pixel-link" [class.nav-active]="currentSection() === 'retrospectiva'">
-        <span class="hidden md:inline text-scarlet">05</span> Retrospectiva
-      </a>
-    </div>
-    <div class="flex items-center gap-5">
-      <span class="hidden sm:inline-flex items-baseline gap-2 font-display text-[0.5rem] text-gold uppercase"
-            title="Puntuación de tu recorrido por el CV">
-        Score
-        <span class="inline-block w-[6ch] text-[0.62rem] text-ink"
-              [class.score-glow]="scoreGlow()">{{ score() }}</span>
-      </span>
-      <a href="#contacto" class="pixel-btn pixel-btn-sm" [class.nav-active]="currentSection() === 'contacto'">
-        <i class="fa-solid fa-gamepad"></i> Contacto
-      </a>
+    <ul class="menu">
+      @for (item of nav; track item.id) {
+        <li>
+          <a [href]="'#' + item.id" [attr.aria-current]="currentSection() === item.id ? 'true' : null">{{ item.label }}</a>
+        </li>
+      }
+    </ul>
+    <div class="tools">
+      <button type="button" class="theme" (click)="toggleTheme()"
+              [attr.aria-label]="dark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          @if (dark()) {
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400" />
+          } @else {
+            <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" />
+          }
+        </svg>
+      </button>
+      <a href="#contacto" class="btn contact-btn">Contacto</a>
     </div>
   </nav>
 </header>
 
-<main class="max-w-6xl mx-auto px-5 sm:px-8">
+<main>
   <profile></profile>
-  <skills></skills>
-  <experience></experience>
   <projects></projects>
-  <retrospectiva></retrospectiva>
+  <experience></experience>
+  <skills></skills>
+  <education></education>
   <contact></contact>
 </main>
 
-<footer class="border-t-2 border-line mt-24">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-lg text-fawn">
-    <p><span class="text-gold">PLAYER 1</span> · Scarlet Design © 2026</p>
-    <a href="#perfil" class="pixel-link text-ink hover:text-scarlet transition-colors">Volver al índice del viaje ↑</a>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>Scarlet Design, 2026</p>
+    <a href="#inicio">Volver arriba</a>
   </div>
 </footer>

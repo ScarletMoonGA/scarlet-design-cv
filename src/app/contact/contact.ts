@@ -1,12 +1,11 @@
 import { Component, NgZone, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
 import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
 
 @Component({
   selector: 'contact',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule],
   templateUrl: './contact.html',
   styleUrls: ['./contact.css']
 })
@@ -30,7 +29,7 @@ export class ContactComponent {
     // 1 · Campos obligatorios
     if (!name || !email || !message) {
       this.ngZone.run(() => {
-        this.showToast('error', '❌ Faltan campos por rellenar');
+        this.showToast('error', 'Rellena tu nombre, tu correo y el mensaje');
         this.loading = false;
         this.cdr.markForCheck();
       });
@@ -40,7 +39,7 @@ export class ContactComponent {
     // 2 · Formato de email
     if (!this.emailRegex.test(email)) {
       this.ngZone.run(() => {
-        this.showToast('error', '❌ Escribe un correo válido, p. ej. nombre@correo.com');
+        this.showToast('error', 'Escribe un correo válido, p. ej. nombre@correo.com');
         this.loading = false;
         this.cdr.markForCheck();
       });
@@ -58,7 +57,7 @@ export class ContactComponent {
     ).then(
       (result: EmailJSResponseStatus) => {
         this.ngZone.run(() => {
-          this.showToast('success', '✅ Tu mensaje ha sido enviado correctamente');
+          this.showToast('success', 'Mensaje enviado. Te responderé pronto.');
           this.loading = false;
           this.formData = { name: '', email: '', message: '' };
           this.cdr.markForCheck();
@@ -66,7 +65,7 @@ export class ContactComponent {
       },
       (error) => {
         this.ngZone.run(() => {
-          this.showToast('error', '❌ Ocurrió un error al enviar tu mensaje');
+          this.showToast('error', 'No se ha podido enviar. Inténtalo de nuevo o escríbeme por LinkedIn.');
           this.loading = false;
           this.cdr.markForCheck();
         });

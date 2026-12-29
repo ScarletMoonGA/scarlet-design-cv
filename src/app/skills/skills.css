@@ -1,0 +1,83 @@
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 4rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+/* En móvil, una fila deslizable: así el resultado queda a la vista al pulsar. */
+.names {
+  display: flex;
+  gap: 0.5rem;
+  margin-inline: -1.25rem;
+  padding: 0.5rem 1.25rem;
+  overflow-x: auto;
+}
+.names li {
+  flex: none;
+}
+.names button {
+  min-height: 2.75rem;
+  padding: 0.3rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 0.375rem;
+  background: var(--color-paper);
+  font-size: 1.125rem;
+  font-weight: 600;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.names button:hover {
+  border-color: var(--color-ink);
+}
+.names button[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.also {
+  max-width: 32rem;
+  margin-top: 1.5rem;
+  color: var(--color-slate);
+}
+
+.panel {
+  min-height: 26rem;
+}
+.uses {
+  animation: unroll 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes unroll {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+h3 {
+  font-size: 2rem;
+  font-weight: 750;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+dl > div {
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--color-line);
+}
+dt {
+  font-weight: 650;
+}
+dd {
+  color: var(--color-slate);
+}
+
+@media (min-width: 60rem) {
+  .board {
+    grid-template-columns: 1fr 1fr;
+  }
+  .names {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
