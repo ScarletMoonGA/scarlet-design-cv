@@ -22,22 +22,20 @@ export class App {
   protected readonly currentSection = signal('');
 
   private readonly app = inject(ApplicationRef);
-  private readonly systemDark = matchMedia('(prefers-color-scheme: dark)');
-  /** data-theme lo pone index.html con lo elegido en otra visita; sin él, manda el equipo. */
-  protected readonly dark = signal(
-    document.documentElement.dataset['theme']
-      ? document.documentElement.dataset['theme'] === 'dark'
-      : this.systemDark.matches
-  );
+  /** Empieza en claro, como el HTML prerenderizado; el modo real se lee en el navegador. */
+  protected readonly dark = signal(false);
 
   constructor() {
-    const followSystem = (e: MediaQueryListEvent) => {
-      if (!document.documentElement.dataset['theme']) this.dark.set(e.matches);
-    };
-    this.systemDark.addEventListener('change', followSystem);
-    inject(DestroyRef).onDestroy(() => this.systemDark.removeEventListener('change', followSystem));
+    const destroyRef = inject(DestroyRef);
 
     afterNextRender(() => {
+      // data-theme lo pone index.html con lo elegido en otra visita; sin él, manda el equipo.
+      const systemDark = matchMedia('(prefers-color-scheme: dark)');
+      const readTheme = () => this.dark.set((document.documentElement.dataset['theme'] ?? (systemDark.matches ? 'dark' : 'light')) === 'dark');
+      readTheme();
+      systemDark.addEventListener('change', readTheme);
+      destroyRef.onDestroy(() => systemDark.removeEventListener('change', readTheme));
+
       const sections = document.querySelectorAll('section[id]');
       const visible = new Set<string>();
 

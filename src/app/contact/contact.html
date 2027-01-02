@@ -19,7 +19,8 @@
       </ul>
     </div>
 
-    <form (ngSubmit)="onSubmit($event)" novalidate>
+    <!-- method="dialog": si se envía antes de que arranque Angular, el navegador no pone los datos en la URL. -->
+    <form method="dialog" (ngSubmit)="onSubmit($event)" novalidate>
       <label>
         Tu nombre
         <input type="text" name="name" autocomplete="name" [(ngModel)]="formData.name" required>
