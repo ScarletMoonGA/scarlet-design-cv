@@ -65,8 +65,10 @@ export class App {
       this.dark.set(theme === 'dark');
       this.app.tick();
     };
-    if ('startViewTransition' in document) document.startViewTransition(apply);
-    else apply();
+    if ('startViewTransition' in document) {
+      // ready falla si otra transición la interrumpe; el cambio se aplica igual.
+      document.startViewTransition(apply).ready.catch(() => {});
+    } else apply();
 
     try {
       localStorage.setItem('theme', theme);

@@ -9,6 +9,11 @@ describe('App', () => {
     }).compileComponents();
   });
 
+  // Destruir la página con una transición a medias cierra a veces el Chrome de los tests.
+  afterEach(async () => {
+    await (document as Document & { activeViewTransition?: ViewTransition | null }).activeViewTransition?.finished;
+  });
+
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;

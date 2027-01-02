@@ -24,7 +24,7 @@ export class ProjectsComponent {
       period: '2026',
       imageUrl: 'assets/nipstamp.webp',
       description:
-        'Guía de lugares de Japón con pasaporte de sellos: descubre templos, castillos y cafeterías en el mapa, sella los que visites y crea tus itinerarios. Aplicación web en Angular con páginas prerenderizadas, mapas con Leaflet y datos en Supabase, desarrollada con Claude, la IA de Anthropic.',
+        'Guía de lugares de Japón con pasaporte de sellos: descubre templos, castillos y cafeterías en el mapa, sella los que visites y crea tus itinerarios. Aplicación web en Angular con páginas prerenderizadas, mapas con Leaflet y datos en Supabase, desarrollada con Claude.',
       tags: ['Angular', 'TypeScript', 'Supabase', 'Leaflet'],
       liveUrl: 'https://nipstamp.com/',
     },
@@ -33,7 +33,7 @@ export class ProjectsComponent {
       period: '2026, en desarrollo',
       imageUrl: 'assets/finance-hub.png',
       description:
-        'Aplicación de escritorio para Windows con la que gestiono mis finanzas: cuentas, gastos, presupuestos, ahorros e inversiones. Programada con Claude, la IA de Anthropic, en Angular y Electron. Guarda los datos solo en el PC con SQLite y tiene más de 300 tests.',
+        'Aplicación de escritorio para Windows con la que gestiono mis finanzas: cuentas, gastos, presupuestos, ahorros e inversiones. Programada con Claude en Angular y Electron. Guarda los datos solo en el PC con SQLite y tiene más de 300 tests.',
       tags: ['Angular', 'TypeScript', 'Electron', 'SQLite', 'Vitest'],
       repoUrl: 'https://github.com/ScarletMoonGA/finance-hub',
     },
@@ -83,7 +83,12 @@ export class ProjectsComponent {
 
   /** Aplica el cambio con una transición de vista, o directamente si el navegador no la tiene. */
   private morph(update: () => void): ViewTransition | undefined {
-    if ('startViewTransition' in document) return document.startViewTransition(update);
+    if ('startViewTransition' in document) {
+      const transition = document.startViewTransition(update);
+      // ready falla si otra transición la interrumpe; el cambio se aplica igual.
+      transition.ready.catch(() => {});
+      return transition;
+    }
     update();
     return undefined;
   }
