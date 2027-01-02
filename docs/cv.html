@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- Origen de src/assets/cv-scarlet-design.pdf. Para regenerarlo: abrir en Chrome, Imprimir, Guardar como PDF (A4, sin encabezados). -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CV de Roberto Leonard Tobias Suatean, desarrollador full stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 12mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 400 9.3pt/1.42 Archivo, Arial, sans-serif; color: #16233b;
+    /* El kerning estrecha algunos espacios y el texto extraído sale con palabras pegadas. */
+    font-kerning: none; }
+  a { color: #a81c2d; text-decoration: none; }
+  h1 { font-size: 25pt; line-height: 1.1; font-weight: 800; font-stretch: 120%; letter-spacing: -0.02em; }
+  .role { margin-top: 1mm; font-size: 12pt; font-weight: 600; color: #cf2a3d; }
+  .contact { margin-top: 2mm; display: flex; flex-wrap: wrap; gap: 0.5mm 6mm; }
+  h2 { margin: 3.4mm 0 1.4mm; padding-top: 2.2mm; border-top: 0.4mm solid #d3dde8; font-size: 12.5pt; line-height: 1.2; font-weight: 800; font-stretch: 115%; }
+  h3 { font-size: 10pt; font-weight: 700; }
+  .head { display: flex; justify-content: space-between; gap: 6mm; }
+  .when, .tech { color: #526079; }
+  .when { white-space: nowrap; }
+  .item + .item { margin-top: 2mm; }
+  ul { margin-top: 0.8mm; padding-left: 4mm; }
+  li::marker { color: #cf2a3d; }
+  .item, h2 { break-inside: avoid; }
+  h2 { break-after: avoid; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Roberto Leonard Tobias Suatean</h1>
+  <p class="role">Desarrollador full stack, Angular y Node.js</p>
+  <p class="contact">
+    <span>Valencia, España</span>
+    <span>640 518 193</span>
+    <a href="mailto:robertoleonardoct@gmail.com">robertoleonardoct@gmail.com</a>
+    <a href="https://scarlet-design.es/">scarlet-design.es</a>
+    <a href="https://github.com/ScarletMoonGA">github.com/ScarletMoonGA</a>
+    <a href="https://www.linkedin.com/in/roberto-leonard-tobias/">linkedin.com/in/roberto-leonard-tobias</a>
+  </p>
+</header>
+
+<h2>Perfil</h2>
+<p>Desarrollador full stack con dos años de experiencia en empresa creando aplicaciones web con Angular, Node.js y MySQL, y webs corporativas con WordPress. También desarrollo proyectos propios con TypeScript, Supabase y Electron. Disponibilidad inmediata.</p>
+
+<h2>Experiencia</h2>
+<div class="item">
+  <div class="head"><h3>Desarrollador full stack, I+D Solutions (Valencia)</h3><span class="when">Septiembre 2023 a octubre 2025</span></div>
+  <ul>
+    <li>Reduje un 30 % el tiempo de carga de las aplicaciones web con optimizaciones en Angular y llamadas a APIs REST con lazy loading y caché.</li>
+    <li>Aumenté un 40 % la cobertura funcional del sistema con módulos full stack en Node.js y MySQL, siguiendo una arquitectura de microservicios.</li>
+    <li>Mejoré un 15 % el posicionamiento orgánico de páginas web con SEO técnico y SEM.</li>
+    <li>Colaboré en nuevas funcionalidades de aplicaciones hechas con Angular, Ionic y Syncfusion.</li>
+    <li>Desarrollé y administré webs en WordPress y PrestaShop, entre ellas <a href="https://gquatre.com">gquatre.com</a>, <a href="https://asefilco.com">asefilco.com</a>, <a href="https://bidonesballester.eu">bidonesballester.eu</a> y <a href="https://bricoquality.com">bricoquality.com</a>.</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="head"><h3>Prácticas de desarrollo de videojuegos, LabLENI (UPV, Valencia)</h3><span class="when">Marzo a junio de 2020</span></div>
+  <p>Lógica de juego en C# y Unity: personajes, animaciones, físicas y guardado de datos.</p>
+</div>
+<div class="item">
+  <div class="head"><h3>Prácticas de técnico informático, Centro Sociosanitario Nuestra Señora del Carmen</h3><span class="when">Marzo a junio de 2018</span></div>
+  <p>Atención de incidencias, configuración de equipos Windows, reparaciones y cableado de red.</p>
+</div>
+
+<h2>Proyectos</h2>
+<div class="item">
+  <div class="head"><h3>Nipstamp, <a href="https://nipstamp.com/">nipstamp.com</a></h3><span class="when">2026</span></div>
+  <p>Guía de lugares de Japón con mapa, pasaporte de sellos e itinerarios. Páginas prerenderizadas. <span class="tech">Angular, TypeScript, Supabase, Leaflet.</span></p>
+</div>
+<div class="item">
+  <div class="head"><h3>Finance Hub, <a href="https://github.com/ScarletMoonGA/finance-hub">github.com/ScarletMoonGA/finance-hub</a></h3><span class="when">2026, en desarrollo</span></div>
+  <p>Aplicación de escritorio para Windows con la que gestiono mis finanzas, con los datos solo en el PC y más de 300 tests. Programada con Claude, la IA de Anthropic. <span class="tech">Angular, TypeScript, Electron, SQLite, Vitest.</span></p>
+</div>
+<div class="item">
+  <div class="head"><h3>Ludiverse, <a href="https://ludiverse.netlify.app/">ludiverse.netlify.app</a></h3><span class="when">2026</span></div>
+  <p>Biblioteca digital de juegos de mesa con colección propia y lista de deseos. <span class="tech">Angular, TypeScript, Supabase.</span></p>
+</div>
+
+<h2>Tecnologías</h2>
+<p><b>Frontend:</b> Angular, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Ionic</p>
+<p><b>Backend y datos:</b> Node.js, APIs REST, microservicios, MySQL, SQLite, Supabase, Firebase, MongoDB</p>
+<p><b>Webs y posicionamiento:</b> WordPress, PrestaShop, Shopify, SEO técnico, SEM</p>
+<p><b>Herramientas:</b> Git, GitHub, CI/CD, Vitest, Electron, herramientas de IA</p>
+
+<h2>Formación</h2>
+<div class="head"><p><b>Grado superior en Desarrollo de Aplicaciones Web</b>, CIPFP Faitanar</p><span class="when">2023</span></div>
+<div class="head"><p><b>Grado superior en Desarrollo de Aplicaciones Multiplataforma</b>, PROGRESA</p><span class="when">2020</span></div>
+<div class="head"><p><b>Grado medio en Sistemas Microinformáticos y Redes</b>, PROGRESA</p><span class="when">2018</span></div>
+
+<h2>Idiomas y otros datos</h2>
+<p><b>Idiomas:</b> español y rumano nativos, inglés básico</p>
+<p><b>Contratación:</b> perfil bonificable (Garantía Juvenil), con movilidad a poblaciones cercanas a Valencia</p>
+</body>
+</html>
