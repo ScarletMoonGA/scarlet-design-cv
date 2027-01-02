@@ -24,7 +24,7 @@ export class ProjectsComponent {
       period: '2026',
       imageUrl: 'assets/nipstamp.webp',
       description:
-        'Guía de lugares de Japón con pasaporte de sellos: descubre templos, castillos y cafeterías en el mapa, sella los que visites y crea tus itinerarios. Aplicación web en Angular con páginas prerenderizadas, mapas con Leaflet y datos en Supabase.',
+        'Guía de lugares de Japón con pasaporte de sellos: descubre templos, castillos y cafeterías en el mapa, sella los que visites y crea tus itinerarios. Aplicación web en Angular con páginas prerenderizadas, mapas con Leaflet y datos en Supabase, desarrollada con Claude, la IA de Anthropic.',
       tags: ['Angular', 'TypeScript', 'Supabase', 'Leaflet'],
       liveUrl: 'https://nipstamp.com/',
     },
@@ -42,7 +42,7 @@ export class ProjectsComponent {
       period: '2026',
       imageUrl: 'assets/ludiverse.png',
       description:
-        'Biblioteca digital de juegos de mesa: busca títulos, añádelos a tu colección propia y mantén una lista de deseos. Aplicación web en Angular con los datos gestionados en Supabase.',
+        'Biblioteca digital de juegos de mesa: busca títulos, añádelos a tu colección propia y mantén una lista de deseos. Aplicación web en Angular con los datos gestionados en Supabase, desarrollada con Claude.',
       tags: ['Angular', 'TypeScript', 'Supabase'],
       liveUrl: 'https://ludiverse.netlify.app/',
     },
@@ -51,7 +51,7 @@ export class ProjectsComponent {
       period: '2025',
       imageUrl: 'assets/CV-Portfolio.png',
       description:
-        'Carta de presentación interactiva en Angular, TypeScript y Tailwind. Diseñada para ser responsiva, accesible y con una identidad propia que no se parece a ninguna plantilla.',
+        'Carta de presentación interactiva en Angular, TypeScript y Tailwind, desarrollada con Claude. Diseñada para ser responsiva, accesible y con una identidad propia que no se parece a ninguna plantilla.',
       tags: ['Angular', 'TypeScript', 'Tailwind CSS'],
       repoUrl: 'https://github.com/ScarletMoonGA/scarlet-design-cv',
     },
