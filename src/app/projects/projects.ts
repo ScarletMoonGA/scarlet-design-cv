@@ -33,7 +33,7 @@ export class ProjectsComponent {
       period: '2026, en desarrollo',
       imageUrl: 'assets/finance-hub.png',
       description:
-        'Aplicación de escritorio para Windows que creé para llevar mis propias finanzas: cuentas, gastos, presupuestos, ahorros e inversiones. Hecha con Angular y Electron, guarda los datos solo en el PC con SQLite y tiene más de 300 tests.',
+        'Aplicación de escritorio para Windows con la que gestiono mis finanzas: cuentas, gastos, presupuestos, ahorros e inversiones. Programada con Claude, la IA de Anthropic, en Angular y Electron. Guarda los datos solo en el PC con SQLite y tiene más de 300 tests.',
       tags: ['Angular', 'TypeScript', 'Electron', 'SQLite', 'Vitest'],
       repoUrl: 'https://github.com/ScarletMoonGA/finance-hub',
     },
